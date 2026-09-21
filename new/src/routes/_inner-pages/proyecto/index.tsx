@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/proyecto/")({
+export const Route = createFileRoute("/_inner-pages/proyecto/")({
   component: ProjectPage,
 });
 
 function ProjectPage() {
   return (
-    <main className="container">
+    <section className="container">
       <h1>Proyecto</h1>
       <p>Próximamente.</p>
-    </main>
+    </section>
   );
 }

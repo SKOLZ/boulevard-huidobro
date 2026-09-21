@@ -6,7 +6,7 @@ export const Route = createFileRoute("/(homepage)/")({
   component: HomePage,
 });
 
-export default function HomePage() {
+function HomePage() {
   return (
     <section className={styles.home}>
       <img

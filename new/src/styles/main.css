@@ -19,3 +19,43 @@ body {
   margin: 0 auto;
   padding: 0 40px;
 }
+
+:root {
+  --vt-main-duration: 200ms;
+  --vt-logo-duration: 400ms;
+}
+
+main {
+  view-transition-name: main-content;
+}
+
+::view-transition-old(main-content) {
+  animation-duration: var(--vt-main-duration);
+  animation-timing-function: ease-out;
+}
+::view-transition-new(main-content) {
+  animation-duration: var(--vt-main-duration);
+  animation-delay: var(--vt-main-duration);
+  animation-timing-function: ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(main-content),
+  ::view-transition-new(main-content) {
+    animation-duration: 1ms;
+  }
+}
+
+::view-transition-group(logo),
+::view-transition-image-pair(logo) {
+  animation-duration: var(--vt-logo-duration);
+}
+
+::view-transition-image-pair(logo) {
+  mix-blend-mode: unset;
+}
+
+::view-transition-image-pair(logo),
+::view-transition-new(logo) {
+  animation: none;
+}

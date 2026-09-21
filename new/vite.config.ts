@@ -14,7 +14,11 @@ const config = defineConfig({
     svgr(),
     devtools(),
     cloudflare({ viteEnvironment: { name: 'ssr' } }),
-    tanstackStart(),
+    tanstackStart({
+      router: {
+        routeToken: 'layout', // Configures TanStack Router to use layout.tsx
+      },
+    }),
     viteReact(),
   ],
 })

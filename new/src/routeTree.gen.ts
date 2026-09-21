@@ -9,68 +9,76 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as InnerPagesLayoutRouteImport } from './routes/_inner-pages/layout'
 import { Route as homepageIndexRouteImport } from './routes/(homepage)/index'
-import { Route as ContactoIndexRouteImport } from './routes/contacto/index'
-import { Route as MediaIndexRouteImport } from './routes/media/index'
-import { Route as NovedadesIndexRouteImport } from './routes/novedades/index'
-import { Route as ProyectoIndexRouteImport } from './routes/proyecto/index'
-import { Route as UbicacionIndexRouteImport } from './routes/ubicacion/index'
+import { Route as InnerPagesContactoIndexRouteImport } from './routes/_inner-pages/contacto/index'
+import { Route as InnerPagesMediaIndexRouteImport } from './routes/_inner-pages/media/index'
+import { Route as InnerPagesNovedadesIndexRouteImport } from './routes/_inner-pages/novedades/index'
+import { Route as InnerPagesProyectoIndexRouteImport } from './routes/_inner-pages/proyecto/index'
+import { Route as InnerPagesUbicacionIndexRouteImport } from './routes/_inner-pages/ubicacion/index'
 
+const InnerPagesLayoutRoute = InnerPagesLayoutRouteImport.update({
+  id: '/_inner-pages',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const homepageIndexRoute = homepageIndexRouteImport.update({
   id: '/(homepage)/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ContactoIndexRoute = ContactoIndexRouteImport.update({
+const InnerPagesContactoIndexRoute = InnerPagesContactoIndexRouteImport.update({
   id: '/contacto/',
   path: '/contacto/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => InnerPagesLayoutRoute,
 } as any)
-const MediaIndexRoute = MediaIndexRouteImport.update({
+const InnerPagesMediaIndexRoute = InnerPagesMediaIndexRouteImport.update({
   id: '/media/',
   path: '/media/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => InnerPagesLayoutRoute,
 } as any)
-const NovedadesIndexRoute = NovedadesIndexRouteImport.update({
-  id: '/novedades/',
-  path: '/novedades/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProyectoIndexRoute = ProyectoIndexRouteImport.update({
+const InnerPagesNovedadesIndexRoute =
+  InnerPagesNovedadesIndexRouteImport.update({
+    id: '/novedades/',
+    path: '/novedades/',
+    getParentRoute: () => InnerPagesLayoutRoute,
+  } as any)
+const InnerPagesProyectoIndexRoute = InnerPagesProyectoIndexRouteImport.update({
   id: '/proyecto/',
   path: '/proyecto/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => InnerPagesLayoutRoute,
 } as any)
-const UbicacionIndexRoute = UbicacionIndexRouteImport.update({
-  id: '/ubicacion/',
-  path: '/ubicacion/',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const InnerPagesUbicacionIndexRoute =
+  InnerPagesUbicacionIndexRouteImport.update({
+    id: '/ubicacion/',
+    path: '/ubicacion/',
+    getParentRoute: () => InnerPagesLayoutRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof homepageIndexRoute
-  '/contacto/': typeof ContactoIndexRoute
-  '/media/': typeof MediaIndexRoute
-  '/novedades/': typeof NovedadesIndexRoute
-  '/proyecto/': typeof ProyectoIndexRoute
-  '/ubicacion/': typeof UbicacionIndexRoute
+  '/contacto/': typeof InnerPagesContactoIndexRoute
+  '/media/': typeof InnerPagesMediaIndexRoute
+  '/novedades/': typeof InnerPagesNovedadesIndexRoute
+  '/proyecto/': typeof InnerPagesProyectoIndexRoute
+  '/ubicacion/': typeof InnerPagesUbicacionIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof homepageIndexRoute
-  '/contacto': typeof ContactoIndexRoute
-  '/media': typeof MediaIndexRoute
-  '/novedades': typeof NovedadesIndexRoute
-  '/proyecto': typeof ProyectoIndexRoute
-  '/ubicacion': typeof UbicacionIndexRoute
+  '/contacto': typeof InnerPagesContactoIndexRoute
+  '/media': typeof InnerPagesMediaIndexRoute
+  '/novedades': typeof InnerPagesNovedadesIndexRoute
+  '/proyecto': typeof InnerPagesProyectoIndexRoute
+  '/ubicacion': typeof InnerPagesUbicacionIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/_inner-pages': typeof InnerPagesLayoutRouteWithChildren
   '/(homepage)/': typeof homepageIndexRoute
-  '/contacto/': typeof ContactoIndexRoute
-  '/media/': typeof MediaIndexRoute
-  '/novedades/': typeof NovedadesIndexRoute
-  '/proyecto/': typeof ProyectoIndexRoute
-  '/ubicacion/': typeof UbicacionIndexRoute
+  '/_inner-pages/contacto/': typeof InnerPagesContactoIndexRoute
+  '/_inner-pages/media/': typeof InnerPagesMediaIndexRoute
+  '/_inner-pages/novedades/': typeof InnerPagesNovedadesIndexRoute
+  '/_inner-pages/proyecto/': typeof InnerPagesProyectoIndexRoute
+  '/_inner-pages/ubicacion/': typeof InnerPagesUbicacionIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -85,25 +93,29 @@ export interface FileRouteTypes {
   to: '/' | '/contacto' | '/media' | '/novedades' | '/proyecto' | '/ubicacion'
   id:
     | '__root__'
+    | '/_inner-pages'
     | '/(homepage)/'
-    | '/contacto/'
-    | '/media/'
-    | '/novedades/'
-    | '/proyecto/'
-    | '/ubicacion/'
+    | '/_inner-pages/contacto/'
+    | '/_inner-pages/media/'
+    | '/_inner-pages/novedades/'
+    | '/_inner-pages/proyecto/'
+    | '/_inner-pages/ubicacion/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  InnerPagesLayoutRoute: typeof InnerPagesLayoutRouteWithChildren
   homepageIndexRoute: typeof homepageIndexRoute
-  ContactoIndexRoute: typeof ContactoIndexRoute
-  MediaIndexRoute: typeof MediaIndexRoute
-  NovedadesIndexRoute: typeof NovedadesIndexRoute
-  ProyectoIndexRoute: typeof ProyectoIndexRoute
-  UbicacionIndexRoute: typeof UbicacionIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/_inner-pages': {
+      id: '/_inner-pages'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof InnerPagesLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/(homepage)/': {
       id: '/(homepage)/'
       path: '/'
@@ -111,51 +123,66 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof homepageIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/contacto/': {
-      id: '/contacto/'
+    '/_inner-pages/contacto/': {
+      id: '/_inner-pages/contacto/'
       path: '/contacto'
       fullPath: '/contacto/'
-      preLoaderRoute: typeof ContactoIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof InnerPagesContactoIndexRouteImport
+      parentRoute: typeof InnerPagesLayoutRoute
     }
-    '/media/': {
-      id: '/media/'
+    '/_inner-pages/media/': {
+      id: '/_inner-pages/media/'
       path: '/media'
       fullPath: '/media/'
-      preLoaderRoute: typeof MediaIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof InnerPagesMediaIndexRouteImport
+      parentRoute: typeof InnerPagesLayoutRoute
     }
-    '/novedades/': {
-      id: '/novedades/'
+    '/_inner-pages/novedades/': {
+      id: '/_inner-pages/novedades/'
       path: '/novedades'
       fullPath: '/novedades/'
-      preLoaderRoute: typeof NovedadesIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof InnerPagesNovedadesIndexRouteImport
+      parentRoute: typeof InnerPagesLayoutRoute
     }
-    '/proyecto/': {
-      id: '/proyecto/'
+    '/_inner-pages/proyecto/': {
+      id: '/_inner-pages/proyecto/'
       path: '/proyecto'
       fullPath: '/proyecto/'
-      preLoaderRoute: typeof ProyectoIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof InnerPagesProyectoIndexRouteImport
+      parentRoute: typeof InnerPagesLayoutRoute
     }
-    '/ubicacion/': {
-      id: '/ubicacion/'
+    '/_inner-pages/ubicacion/': {
+      id: '/_inner-pages/ubicacion/'
       path: '/ubicacion'
       fullPath: '/ubicacion/'
-      preLoaderRoute: typeof UbicacionIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof InnerPagesUbicacionIndexRouteImport
+      parentRoute: typeof InnerPagesLayoutRoute
     }
   }
 }
 
+interface InnerPagesLayoutRouteChildren {
+  InnerPagesContactoIndexRoute: typeof InnerPagesContactoIndexRoute
+  InnerPagesMediaIndexRoute: typeof InnerPagesMediaIndexRoute
+  InnerPagesNovedadesIndexRoute: typeof InnerPagesNovedadesIndexRoute
+  InnerPagesProyectoIndexRoute: typeof InnerPagesProyectoIndexRoute
+  InnerPagesUbicacionIndexRoute: typeof InnerPagesUbicacionIndexRoute
+}
+
+const InnerPagesLayoutRouteChildren: InnerPagesLayoutRouteChildren = {
+  InnerPagesContactoIndexRoute: InnerPagesContactoIndexRoute,
+  InnerPagesMediaIndexRoute: InnerPagesMediaIndexRoute,
+  InnerPagesNovedadesIndexRoute: InnerPagesNovedadesIndexRoute,
+  InnerPagesProyectoIndexRoute: InnerPagesProyectoIndexRoute,
+  InnerPagesUbicacionIndexRoute: InnerPagesUbicacionIndexRoute,
+}
+
+const InnerPagesLayoutRouteWithChildren =
+  InnerPagesLayoutRoute._addFileChildren(InnerPagesLayoutRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
+  InnerPagesLayoutRoute: InnerPagesLayoutRouteWithChildren,
   homepageIndexRoute: homepageIndexRoute,
-  ContactoIndexRoute: ContactoIndexRoute,
-  MediaIndexRoute: MediaIndexRoute,
-  NovedadesIndexRoute: NovedadesIndexRoute,
-  ProyectoIndexRoute: ProyectoIndexRoute,
-  UbicacionIndexRoute: UbicacionIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
