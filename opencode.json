@@ -5,12 +5,8 @@
       "type": "remote",
       "url": "https://mcp.labs.storyblok.com/mcp",
       "headers": {
-        "Authorization": "Bearer WnSfWyfmcW8RAPRs1Ix49Att"
+        "Authorization": "Bearer {env:STORYBLOK_TOKEN}"
       }
-    },
-    "Figma": {
-      "type": "remote",
-      "url": "https://mcp.figma.com/mcp"
     }
   }
 }
