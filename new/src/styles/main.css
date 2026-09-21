@@ -1,0 +1,21 @@
+@import "./reset.css";
+
+@font-face {
+  font-family: "Gabarito";
+  src: url("/gabarito.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+html,
+body {
+  font-family: "Gabarito", system-ui, -apple-system, sans-serif;
+}
+
+.container {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 40px;
+}

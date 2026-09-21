@@ -1,0 +1,52 @@
+.nav {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: anchor(--active-item top) anchor(--active-item right) anchor(--active-item bottom) anchor(--active-item left);
+    background: #465838;
+    border-radius: 2rem;
+    opacity: 0;
+    z-index: -1;
+    transition:
+      opacity 0.3s ease,
+      inset 0.5s ease;
+  }
+}
+
+.navLink {
+  font-size: 1rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #3a3e1a;
+  padding: 0.5rem 1.75rem;
+  z-index: 1;
+  transition: color 0.4s ease;
+  display: block;
+}
+
+.nav:has(.navItem:hover)::before,
+.nav:has(.active)::before {
+  opacity: 1;
+}
+
+.navItem:hover .navLink {
+  color: white;
+}
+
+.nav:not(:has(.navItem:hover)) .active {
+  color: white;
+  anchor-name: --active-item;
+}
+
+.nav .navItem:hover,
+.nav:not(:has(.active)) .lastHovered {
+  anchor-name: --active-item;
+}
+
