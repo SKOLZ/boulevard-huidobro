@@ -25,37 +25,89 @@ body {
   --vt-logo-duration: 400ms;
 }
 
-main {
-  view-transition-name: main-content;
-}
-
 ::view-transition-old(main-content) {
-  animation-duration: var(--vt-main-duration);
-  animation-timing-function: ease-out;
-}
-::view-transition-new(main-content) {
-  animation-duration: var(--vt-main-duration);
-  animation-delay: var(--vt-main-duration);
-  animation-timing-function: ease-in;
+  animation: vt-fade-out var(--vt-main-duration) ease-out both;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(main-content),
-  ::view-transition-new(main-content) {
-    animation-duration: 1ms;
+::view-transition-new(main-content) {
+  animation: vt-fade-in var(--vt-main-duration) ease-out var(--vt-main-duration)
+    both;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
   }
 }
 
-::view-transition-group(logo),
-::view-transition-image-pair(logo) {
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+::view-transition-group(logo) {
   animation-duration: var(--vt-logo-duration);
+  animation-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 
-::view-transition-image-pair(logo) {
-  mix-blend-mode: unset;
-}
-
-::view-transition-image-pair(logo),
+::view-transition-old(logo),
 ::view-transition-new(logo) {
   animation: none;
+  mix-blend-mode: normal;
+}
+
+/* inner <-> inner: the logo is the same DOM element across inner routes (the
+   layout persists), so its group animation would be A->A. Capturing it only
+   adds raster artifacts for nothing — keeping the name off leaves it as a
+   live, crisp element. */
+html:active-view-transition-type(inner) .vt-logo {
+  view-transition-name: none;
+}
+
+/* shrink (home -> inner): both rasters fill the morphing group box the whole
+   time, so only the big one can stay sharp — while the box shrinks it is
+   always a downscale, whereas the small new raster upscaled across the big
+   box would be blurry. Both are the same artwork, so hiding one loses no
+   content. */
+html:active-view-transition-type(shrink)::view-transition-new(logo) {
+  display: none;
+}
+
+/* grow (inner -> home): mirror case — the big new raster starts downscaled
+   in the small box and reaches 1:1 at the end, while the small old raster
+   would be stretched blurry across the growing box. */
+html:active-view-transition-type(grow)::view-transition-old(logo) {
+  display: none;
+}
+
+/* shrink: the home declares no main-content name, so nothing fades out on
+   the old side; the content area stays empty until the logo has finished
+   shrinking, so the fade-in waits the full logo morph instead of the base
+   200ms sequence. `both` holds opacity 0 through the delay. */
+html:active-view-transition-type(shrink)::view-transition-new(main-content) {
+  animation: vt-fade-in var(--vt-main-duration) ease-out var(--vt-logo-duration)
+    both;
+}
+
+/* grow: content leaves first (its base fade-out already starts at 0ms), the
+   logo grows only once the area is clear. Backwards fill keeps the logo box
+   at its small start position during the delay instead of jumping ahead. */
+html:active-view-transition-type(grow)::view-transition-group(logo) {
+  animation-delay: var(--vt-main-duration);
+  animation-fill-mode: both;
+}
+
+/* reduced motion: the type-scoped selectors above outrank the plain
+   ::view-transition ones, so they must be re-listed here too — otherwise
+   their delay and duration would win the cascade and survive this override. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(main-content),
+  ::view-transition-new(main-content),
+  html:active-view-transition-type(shrink)::view-transition-new(main-content),
+  html:active-view-transition-type(grow)::view-transition-group(logo),
+  ::view-transition-group(logo) {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
 }

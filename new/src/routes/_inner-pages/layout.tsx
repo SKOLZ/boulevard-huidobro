@@ -1,9 +1,16 @@
-import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
-import styles from './layout.module.css';
+import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
+import cn from "classnames";
+import styles from "./layout.module.css";
 
-export const Route = createFileRoute('/_inner-pages')({
+export const Route = createFileRoute("/_inner-pages")({
+  notFoundComponent: () => (
+    <section>
+      <h1>No encontramos esta página</h1>
+      <Link to="/">Ir al inicio</Link>
+    </section>
+  ),
   component: RouteComponent,
-})
+});
 
 function RouteComponent() {
   return (
@@ -12,10 +19,10 @@ function RouteComponent() {
         <img
           src="/logo.svg"
           alt="Boulevard Huidobro"
-          className={styles.logo}
+          className={cn(styles.logo, "vt-logo")}
         />
       </Link>
-      <section className="container">
+      <section className={cn(styles.container, "container")}>
         <Outlet />
       </section>
     </>

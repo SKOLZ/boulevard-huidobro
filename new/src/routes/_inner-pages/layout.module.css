@@ -2,3 +2,7 @@
   max-width: 250px;
   view-transition-name: logo;
 }
+
+.container {
+  view-transition-name: main-content;
+}

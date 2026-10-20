@@ -1,4 +1,5 @@
-import SkolzDesign from '#/assets/SKZ-DSGN.svg?react';
+import { Link } from "@tanstack/react-router";
+import SkolzDesign from "#/assets/SKZ-DSGN.svg?react";
 
 import styles from "./footer.module.css";
 
@@ -11,9 +12,14 @@ export default function Footer() {
           Gestion Integral de Urbanismo SA
         </span>
       </div>
-      <div className={styles.footerCredit}>
-        <SkolzDesign/>
-      </div>
+      <a
+        target="_blank"
+        rel="noopener"
+        href="https://skolz.dev.ar"
+        className={styles.footerCredit}
+      >
+        <SkolzDesign />
+      </a>
     </footer>
   );
 }

@@ -11,9 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as InnerPagesLayoutRouteImport } from './routes/_inner-pages/layout'
 import { Route as homepageIndexRouteImport } from './routes/(homepage)/index'
+import { Route as ApiStoryblokWebhookRouteImport } from './routes/api/storyblok-webhook'
 import { Route as InnerPagesContactoIndexRouteImport } from './routes/_inner-pages/contacto/index'
 import { Route as InnerPagesMediaIndexRouteImport } from './routes/_inner-pages/media/index'
 import { Route as InnerPagesNovedadesIndexRouteImport } from './routes/_inner-pages/novedades/index'
+import { Route as InnerPagesNovedadesSlugRouteImport } from './routes/_inner-pages/novedades/$slug'
 import { Route as InnerPagesProyectoIndexRouteImport } from './routes/_inner-pages/proyecto/index'
 import { Route as InnerPagesUbicacionIndexRouteImport } from './routes/_inner-pages/ubicacion/index'
 
@@ -24,6 +26,11 @@ const InnerPagesLayoutRoute = InnerPagesLayoutRouteImport.update({
 const homepageIndexRoute = homepageIndexRouteImport.update({
   id: '/(homepage)/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiStoryblokWebhookRoute = ApiStoryblokWebhookRouteImport.update({
+  id: '/api/storyblok-webhook',
+  path: '/api/storyblok-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InnerPagesContactoIndexRoute = InnerPagesContactoIndexRouteImport.update({
@@ -42,6 +49,11 @@ const InnerPagesNovedadesIndexRoute =
     path: '/novedades/',
     getParentRoute: () => InnerPagesLayoutRoute,
   } as any)
+const InnerPagesNovedadesSlugRoute = InnerPagesNovedadesSlugRouteImport.update({
+  id: '/novedades/$slug',
+  path: '/novedades/$slug',
+  getParentRoute: () => InnerPagesLayoutRoute,
+} as any)
 const InnerPagesProyectoIndexRoute = InnerPagesProyectoIndexRouteImport.update({
   id: '/proyecto/',
   path: '/proyecto/',
@@ -56,6 +68,8 @@ const InnerPagesUbicacionIndexRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof homepageIndexRoute
+  '/api/storyblok-webhook': typeof ApiStoryblokWebhookRoute
+  '/novedades/$slug': typeof InnerPagesNovedadesSlugRoute
   '/contacto/': typeof InnerPagesContactoIndexRoute
   '/media/': typeof InnerPagesMediaIndexRoute
   '/novedades/': typeof InnerPagesNovedadesIndexRoute
@@ -64,6 +78,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof homepageIndexRoute
+  '/api/storyblok-webhook': typeof ApiStoryblokWebhookRoute
+  '/novedades/$slug': typeof InnerPagesNovedadesSlugRoute
   '/contacto': typeof InnerPagesContactoIndexRoute
   '/media': typeof InnerPagesMediaIndexRoute
   '/novedades': typeof InnerPagesNovedadesIndexRoute
@@ -73,7 +89,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_inner-pages': typeof InnerPagesLayoutRouteWithChildren
+  '/api/storyblok-webhook': typeof ApiStoryblokWebhookRoute
   '/(homepage)/': typeof homepageIndexRoute
+  '/_inner-pages/novedades/$slug': typeof InnerPagesNovedadesSlugRoute
   '/_inner-pages/contacto/': typeof InnerPagesContactoIndexRoute
   '/_inner-pages/media/': typeof InnerPagesMediaIndexRoute
   '/_inner-pages/novedades/': typeof InnerPagesNovedadesIndexRoute
@@ -84,17 +102,29 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/api/storyblok-webhook'
+    | '/novedades/$slug'
     | '/contacto/'
     | '/media/'
     | '/novedades/'
     | '/proyecto/'
     | '/ubicacion/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contacto' | '/media' | '/novedades' | '/proyecto' | '/ubicacion'
+  to:
+    | '/'
+    | '/api/storyblok-webhook'
+    | '/novedades/$slug'
+    | '/contacto'
+    | '/media'
+    | '/novedades'
+    | '/proyecto'
+    | '/ubicacion'
   id:
     | '__root__'
     | '/_inner-pages'
+    | '/api/storyblok-webhook'
     | '/(homepage)/'
+    | '/_inner-pages/novedades/$slug'
     | '/_inner-pages/contacto/'
     | '/_inner-pages/media/'
     | '/_inner-pages/novedades/'
@@ -104,6 +134,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   InnerPagesLayoutRoute: typeof InnerPagesLayoutRouteWithChildren
+  ApiStoryblokWebhookRoute: typeof ApiStoryblokWebhookRoute
   homepageIndexRoute: typeof homepageIndexRoute
 }
 
@@ -121,6 +152,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof homepageIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/storyblok-webhook': {
+      id: '/api/storyblok-webhook'
+      path: '/api/storyblok-webhook'
+      fullPath: '/api/storyblok-webhook'
+      preLoaderRoute: typeof ApiStoryblokWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_inner-pages/contacto/': {
@@ -144,6 +182,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InnerPagesNovedadesIndexRouteImport
       parentRoute: typeof InnerPagesLayoutRoute
     }
+    '/_inner-pages/novedades/$slug': {
+      id: '/_inner-pages/novedades/$slug'
+      path: '/novedades/$slug'
+      fullPath: '/novedades/$slug'
+      preLoaderRoute: typeof InnerPagesNovedadesSlugRouteImport
+      parentRoute: typeof InnerPagesLayoutRoute
+    }
     '/_inner-pages/proyecto/': {
       id: '/_inner-pages/proyecto/'
       path: '/proyecto'
@@ -162,6 +207,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface InnerPagesLayoutRouteChildren {
+  InnerPagesNovedadesSlugRoute: typeof InnerPagesNovedadesSlugRoute
   InnerPagesContactoIndexRoute: typeof InnerPagesContactoIndexRoute
   InnerPagesMediaIndexRoute: typeof InnerPagesMediaIndexRoute
   InnerPagesNovedadesIndexRoute: typeof InnerPagesNovedadesIndexRoute
@@ -170,6 +216,7 @@ interface InnerPagesLayoutRouteChildren {
 }
 
 const InnerPagesLayoutRouteChildren: InnerPagesLayoutRouteChildren = {
+  InnerPagesNovedadesSlugRoute: InnerPagesNovedadesSlugRoute,
   InnerPagesContactoIndexRoute: InnerPagesContactoIndexRoute,
   InnerPagesMediaIndexRoute: InnerPagesMediaIndexRoute,
   InnerPagesNovedadesIndexRoute: InnerPagesNovedadesIndexRoute,
@@ -182,6 +229,7 @@ const InnerPagesLayoutRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   InnerPagesLayoutRoute: InnerPagesLayoutRouteWithChildren,
+  ApiStoryblokWebhookRoute: ApiStoryblokWebhookRoute,
   homepageIndexRoute: homepageIndexRoute,
 }
 export const routeTree = rootRouteImport

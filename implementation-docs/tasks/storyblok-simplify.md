@@ -1,0 +1,74 @@
+# Feature: Simplify Storyblok integration (no visual editor)
+
+## Objective
+
+Remove the Storyblok React SDK (`@storyblok/react`) and the component registry so the integration is: fetch JSON from the Content Delivery API, then render with local React components. Keep the Cloudflare purge webhook.
+
+## Problem / Why
+
+- `storyblokComponents` exists only to support `<StoryblokComponent>` and the visual editor. Neither is used.
+- `storyblokInit` runs twice (client + server) just to register that registry.
+- The user wants the simplest possible integration: call the endpoint, get JSON, handle all visualization locally.
+
+## Scope
+
+In scope:
+- Remove `@storyblok/react` dependency.
+- Replace SDK fetch with plain `fetch()` against the Content Delivery API (region-aware base URLs).
+- Define minimal local story types.
+- Render rich text with `@storyblok/richtext` (`storyToHtml`) instead of SDK components.
+- Replace `<StoryblokComponent blok={...} />` in `novedades/$slug.tsx` with a direct `<News />` import.
+- Remove the `storyblokComponents` registry and the client-side `storyblokInit` side-effect import in `router.tsx`.
+
+Out of scope (do not touch):
+- `src/routes/api/storyblok-webhook.ts` — keep as-is.
+- `src/integrations/cloudflare/*` — keep as-is.
+- `src/integrations/storyblok/tags.ts` — keep as-is (re-export of cloudflare cache helpers).
+- Route loaders, cache headers, head metadata — keep behavior identical.
+- Existing page/news component markup — keep visual output the same.
+
+## Constraints
+
+- Server-only Storyblok token (`STORYBLOK_TOKEN`), never in the client bundle.
+- Region from `STORYBLOK_REGION` (eu default), validated against known regions.
+- 404 from the API → `null` (callers turn into `notFound()`), any other error propagates.
+- `resolve_relations: "story"` must stay on all story fetches.
+- News list keeps `per_page: 100` + the existing total-vs-returned guard.
+- Cache tags and `Cache-Control` behavior must be unchanged.
+- Webhook must be untouched.
+
+## Tasks
+
+- [x] T1: Add `@storyblok/richtext`, remove `@storyblok/react` from `new/package.json`; install.
+- [x] T2: Create `new/src/integrations/storyblok/api.ts` — plain-fetch CDA client (region base URLs, token/region env validation, `getStoryByFullSlug`, `getStories`, local `StoryblokStory` type, 404→null).
+- [x] T3: Delete `new/src/integrations/storyblok/client.ts` and `new/src/integrations/storyblok/components.ts`; remove `import "./integrations/storyblok/client"` from `new/src/router.tsx`.
+- [x] T4: Rewrite `new/src/storyblok/fetch-story.ts` to use the new api (folded into api.ts); update `new/src/storyblok/page/query.ts` and `new/src/storyblok/news/query.ts` to use local types + new api.
+- [x] T5: Add rich-text helper using `@storyblok/richtext` `renderRichText` (actual export; wrapped as local `storyToHtml`); update `Page.tsx`, `News.tsx`, `excerpt.ts` to use it (no SDK imports).
+- [x] T6: Update `new/src/routes/_inner-pages/novedades/$slug.tsx` to import `News` directly and render `<News blok={story.content} />`.
+- [ ] T7: Verify (typecheck/build). **No commit, no tests** — user constraint 2026-10-13.
+
+## Acceptance criteria
+
+- No `@storyblok/react` imports remain anywhere in `new/src`.
+- `storyblokComponents` / `components.ts` / client-side `storyblokInit` are gone.
+- `pnpm build` (vite build) succeeds.
+- Webhook file is byte-identical (or only comments touched — prefer byte-identical).
+- Page/news visual output is unchanged (same fields rendered the same way).
+
+## Route declaration
+
+All tasks: delegated direct (writer). Trigger: 2+ non-trivial files, multi-file refactor.
+
+## Progress
+
+- 2026-10-13: Exploration complete; feature doc created.
+- 2026-10-13: T1–T6 implemented by writer. `pnpm build` green. `tsc --noEmit` has one pre-existing unrelated error (`Footer/index.tsx` unused `Link`). Zero `@storyblok/react` imports remain. Webhook/tags/cloudflare untouched.
+- 2026-10-13: User constraint — do not commit, do not add tests. Changes remain uncommitted on `tss`.
+- 2026-10-13: Further simplification per user — deleted `src/storyblok/news/News.tsx`; its rendering logic (youtube/video/image media + RichText body) is now inline in `src/routes/_inner-pages/novedades/$slug.tsx`. Only consumer was that route. `pnpm build` green; only pre-existing Footer tsc error remains.
+- 2026-10-19: Content model clarified by user — pages are defined in the project; Storyblok only supplies content (the news pattern). The section routes (`contacto`, `media`, `proyecto`, `ubicacion`) no longer fetch Storyblok at all: restored to their pre-integration placeholder state (`Próximamente`, no loader/headers/head). Deleted `new/src/storyblok/page/` (`query.ts`, `route-helpers.ts`) — no consumers left. `layout.tsx` notFound comment trimmed to news-only. `pnpm build` + biome green; only pre-existing Footer tsc error remains.
+
+## Notes from implementation
+
+- `@storyblok/richtext` exports `renderRichText(doc): string` (no `storyToHtml` in any published version). Local wrapper keeps the spec's naming intent.
+- TanStack Start `ValidateSerializable` rejects `Record<string, unknown>` on server-fn return types; `Record<string, any>` (what the old SDK types were) is accepted. `Page.body` / `NewsStory.content` use that with a documented biome-ignore.
+- `pnpm add` re-resolved `latest`-ranged TanStack deps in the lockfile (react-query, router, react-start patch bumps). package.json ranges unchanged.

@@ -12,7 +12,15 @@ export function getRouter() {
     scrollRestoration: true,
     defaultPreload: "intent",
     defaultPreloadStaleTime: 0,
-    defaultViewTransition: true,
+    defaultViewTransition: {
+      types: ({ fromLocation, toLocation }) => {
+        const from = fromLocation?.pathname ?? "/";
+        const to = toLocation.pathname;
+        if (from === "/" && to !== "/") return ["shrink"];
+        if (from !== "/" && to === "/") return ["grow"];
+        return ["inner"];
+      },
+    },
   });
 
   setupRouterSsrQueryIntegration({ router, queryClient: context.queryClient });

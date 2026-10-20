@@ -12,7 +12,7 @@ function HomePage() {
       <img
         src="/logo.svg"
         alt="Boulevard Huidobro"
-        className={styles.homeLogo}
+        className={`${styles.homeLogo} vt-logo`}
       />
     </section>
   );

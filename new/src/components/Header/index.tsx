@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
+import cn from "classnames";
 import { useEffect, useState } from "react";
 import styles from "./header.module.css";
-import cn from "classnames";
 
 const NAV_LINKS = [
   { to: "/novedades", label: "Novedades" },
@@ -47,7 +47,10 @@ export default function Header() {
             return (
               <li
                 key={link.to}
-                className={cn(styles.navItem, isLastHovered && styles.lastHovered)}
+                className={cn(
+                  styles.navItem,
+                  isLastHovered && styles.lastHovered,
+                )}
                 onMouseEnter={() => handleMouseEnter(link.to)}
                 onMouseLeave={handleMouseLeave}
               >

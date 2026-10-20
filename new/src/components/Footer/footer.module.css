@@ -34,4 +34,20 @@
   writing-mode: vertical-rl;
   text-orientation: mixed;
   opacity: 0.7;
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: calc(100% + 2px);
+    width: 1px;
+    height: 0;
+    background-color: #3a3e1a;
+    transition: height 400ms ease;
+  }
+
+  &:hover::after {
+    height: 100%;
+  }
 }

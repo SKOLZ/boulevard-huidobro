@@ -13,9 +13,11 @@
     "format": "biome format",
     "lint": "biome lint",
     "check": "biome check",
+    "cf-typegen": "wrangler types",
     "deploy": "pnpm run build && wrangler deploy"
   },
   "dependencies": {
+    "@storyblok/richtext": "^5.3.3",
     "@tanstack/react-devtools": "latest",
     "@tanstack/react-form": "latest",
     "@tanstack/react-query": "latest",
@@ -30,7 +32,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.5",
-    "@cloudflare/vite-plugin": "^1.26.0",
+    "@cloudflare/vite-plugin": "^1.61.0",
     "@tanstack/devtools-vite": "latest",
     "@tanstack/router-cli": "^1.132.0",
     "@types/node": "^22.10.2",
@@ -40,7 +42,7 @@
     "typescript": "^6.0.2",
     "vite": "^8.0.0",
     "vite-plugin-svgr": "^5.2.0",
-    "wrangler": "^4.70.0"
+    "wrangler": "^4.142.0"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
