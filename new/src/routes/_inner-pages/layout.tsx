@@ -3,12 +3,6 @@ import cn from "classnames";
 import styles from "./layout.module.css";
 
 export const Route = createFileRoute("/_inner-pages")({
-  notFoundComponent: () => (
-    <section>
-      <h1>No encontramos esta página</h1>
-      <Link to="/">Ir al inicio</Link>
-    </section>
-  ),
   component: RouteComponent,
 });
 

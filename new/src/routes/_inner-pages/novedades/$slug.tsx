@@ -1,21 +1,17 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { renderRichText } from "@storyblok/richtext";
-import { cacheHeaders } from "../../../integrations/storyblok/tags";
-import { fetchNewsStory, newsCacheTags } from "../../../storyblok/news";
-import type { NewsStory } from "../../../storyblok/news/types";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { fetchNewsStory } from "../../../services/news";
 import { resolveNewsMedia } from "../../../utils/media";
 import { richTextExcerpt } from "../../../utils/rich-text";
-import { NewsMediaPreview } from "./(components)/NewsMediaPreview";
+import { NewsMediaPreview } from "./-components/NewsMediaPreview";
 
 export const Route = createFileRoute("/_inner-pages/novedades/$slug")({
-  loader: async ({ params }: { params: { slug: string } }) => {
+  loader: async ({ params }) => {
     const story = await fetchNewsStory({ data: { slug: params.slug } });
     if (!story) throw notFound();
     return story;
   },
-  headers: ({ loaderData }: { loaderData?: NewsStory }) =>
-    cacheHeaders(newsCacheTags(loaderData ? [loaderData] : [])),
-  head: ({ loaderData }: { loaderData?: NewsStory }) => {
+  head: ({ loaderData }) => {
     const excerpt = richTextExcerpt(loaderData?.content);
     return {
       meta: [

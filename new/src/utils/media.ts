@@ -1,4 +1,4 @@
-import type { NewsMedia } from "../storyblok/news/types";
+import type { NewsMedia } from "../services/news/types";
 
 export type ResolvedNewsMedia =
   | { kind: "youtube"; youtubeId: string }

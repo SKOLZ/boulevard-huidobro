@@ -5,13 +5,6 @@ export type NewsMedia = {
   alt?: string | null;
 };
 
-export type NewsFields = {
-  title?: string;
-  content?: StoryblokRichTextDoc;
-  media?: string | NewsMedia | null;
-  youtube_url?: string;
-};
-
 export type NewsStory = {
   id: number;
   publishedAt: string | null;

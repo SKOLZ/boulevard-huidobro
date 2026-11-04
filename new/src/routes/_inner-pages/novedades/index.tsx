@@ -1,18 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { cacheHeaders } from "../../../integrations/storyblok/tags";
-import { fetchNewsStories, newsCacheTags } from "../../../storyblok/news";
-import { richTextExcerpt } from "../../../utils/rich-text";
-import { NewsCard } from "./(components)/NewsCard";
+import { fetchNewsStories } from "../../../services/news";
+import { NewsList } from "./-components/NewsList";
+import { Pagination } from "./-components/Pagination";
 
 export const Route = createFileRoute("/_inner-pages/novedades/")({
-  loader: () => fetchNewsStories(),
-  headers: ({ loaderData }) => cacheHeaders(newsCacheTags(loaderData ?? [])),
+  loader: () => fetchNewsStories({ data: { page: 1 } }),
   head: () => ({
     meta: [
       { title: "Novedades | Boulevard Huidobro" },
       {
         name: "description",
-        content: `Últimas novedades y noticias de Boulevard Huidobro.`,
+        content: "Últimas novedades y noticias de Boulevard Huidobro.",
       },
     ],
   }),
@@ -20,22 +18,13 @@ export const Route = createFileRoute("/_inner-pages/novedades/")({
 });
 
 function NewsIndex() {
-  const news = Route.useLoaderData();
+  const { news, totalPages } = Route.useLoaderData();
 
   return (
-    <section>
-      <h1>Novedades</h1>
-      {news.length > 0 ? (
-        <ul>
-          {news.map((item) => (
-            <li key={item.id}>
-              <NewsCard item={item} excerpt={richTextExcerpt(item.content)} />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>No hay novedades publicadas.</p>
-      )}
-    </section>
+    <>
+      <h1 className="sr-only">Novedades</h1>
+      <NewsList news={news} />
+      <Pagination page={1} totalPages={totalPages} />
+    </>
   );
 }

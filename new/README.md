@@ -11,11 +11,13 @@ pnpm dev
 
 # Building For Production
 
-To build this application for production:
+The production build prerenders every page from Storyblok. Set `STORYBLOK_TOKEN` and `STORYBLOK_REGION` in `new/.env` before building locally:
 
 ```bash
 pnpm build
 ```
+
+The static output is written to `dist/client`.
 
 ## Styling
 
@@ -42,17 +44,33 @@ pnpm check
 ```
 
 
-## Deploy to Cloudflare Workers
+## Deploy to Cloudflare Pages
 
-This project uses the Cloudflare Vite plugin (configured in `vite.config.ts`) and `wrangler.jsonc`:
+The built site is fully static: Pages serves the prerendered HTML, and Storyblok triggers a rebuild when content changes. There is no Worker, runtime cache, or purge step.
 
-1. Install Wrangler: `npm install -g wrangler`
-2. Authenticate: `wrangler login`
-3. Deploy: `npx wrangler deploy`
+### Pages setup
 
-For production env vars, run `wrangler secret put MY_VAR` for each secret listed in `.env.example`. Public (non-secret) vars go in `wrangler.jsonc` under `vars`.
+| Setting | Value |
+|---------|-------|
+| Root directory | `new` |
+| Build command | `pnpm build` |
+| Build output directory | `dist/client` |
+| Runtime | Node.js 22 or newer, with pnpm |
 
-KV, D1, R2, and Durable Object bindings are configured in `wrangler.jsonc` — see https://developers.cloudflare.com/workers/wrangler/configuration/.
+Set these build environment variables:
+
+| Variable | Value |
+|----------|-------|
+| `STORYBLOK_TOKEN` | Storyblok access token (mark it as a secret) |
+| `STORYBLOK_REGION` | Storyblok region, for example `eu` |
+
+### Automatic rebuilds
+
+1. Create a Deploy Hook in the Pages project.
+2. In Storyblok, open Settings > Webhooks and add the hook URL.
+3. Subscribe the hook to "Story published" and "Story unpublished".
+
+Pushes to the production branch also rebuild the site. The old `CLOUDFLARE_ZONE_ID` and `CLOUDFLARE_API_TOKEN` variables are no longer used.
 
 
 

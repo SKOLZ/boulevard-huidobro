@@ -12,9 +12,7 @@
     "preview": "vite preview",
     "format": "biome format",
     "lint": "biome lint",
-    "check": "biome check",
-    "cf-typegen": "wrangler types",
-    "deploy": "pnpm run build && wrangler deploy"
+    "check": "biome check"
   },
   "dependencies": {
     "@storyblok/richtext": "^5.3.3",
@@ -26,14 +24,14 @@
     "@tanstack/react-router-devtools": "latest",
     "@tanstack/react-router-ssr-query": "latest",
     "@tanstack/react-start": "latest",
+    "@tanstack/start-static-server-functions": "1.167.44",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-lite-youtube-embed": "^3.7.0",
-    "zod": "^4.3.6"
+    "storyblok-js-client": "^7.8.1"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.5",
-    "@cloudflare/vite-plugin": "^1.61.0",
     "@tanstack/devtools-vite": "latest",
     "@tanstack/router-cli": "^1.132.0",
     "@types/node": "^22.10.2",
@@ -42,15 +40,13 @@
     "@vitejs/plugin-react": "^6.0.1",
     "typescript": "^6.0.2",
     "vite": "^8.0.0",
-    "vite-plugin-svgr": "^5.2.0",
-    "wrangler": "^4.142.0"
+    "vite-plugin-svgr": "^5.2.0"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild",
       "lightningcss",
-      "sharp",
-      "workerd"
+      "sharp"
     ]
   }
 }

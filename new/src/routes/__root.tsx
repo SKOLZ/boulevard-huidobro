@@ -7,6 +7,7 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
+import { NotFound } from "../components/NotFound";
 
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 
@@ -29,7 +30,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
     links: [
       {
         rel: "preload",
-        href: "/gabarito.woff2",
+        href: "/urbanist.woff2",
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",
@@ -39,6 +40,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
     ],
   }),
   shellComponent: RootDocument,
+  notFoundComponent: NotFound,
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {

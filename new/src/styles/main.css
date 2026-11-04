@@ -1,16 +1,16 @@
 @import "./reset.css";
 
 @font-face {
-  font-family: "Gabarito";
-  src: url("/gabarito.woff2") format("woff2");
-  font-weight: 400 900;
+  font-family: "Urbanist";
+  src: url("/urbanist.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 html,
 body {
-  font-family: "Gabarito", system-ui, -apple-system, sans-serif;
+  font-family: "Urbanist", system-ui, -apple-system, sans-serif;
 }
 
 .container {
@@ -23,6 +23,19 @@ body {
 :root {
   --vt-main-duration: 200ms;
   --vt-logo-duration: 400ms;
+  --primary: #465838;
+  --secondary: #829a2c;
+  --neutral-0:  #FFFFFF;
+  --neutral-100:  #F5F5F5;
+  --neutral-200:  #EBEBEB;
+  --neutral-300:  #E1E1E1;
+  --neutral-400:  #D7D7D7;
+  --neutral-500:  #CDCDCD;
+  --neutral-600:  #A4A4A4;
+  --neutral-700:  #7B7B7B;
+  --neutral-800:  #525252;
+  --neutral-900:  #292929;
+  --neutral-1000:  #000000;
 }
 
 ::view-transition-old(main-content) {
@@ -111,3 +124,16 @@ html:active-view-transition-type(grow)::view-transition-group(logo) {
     animation-delay: 0ms;
   }
 }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+

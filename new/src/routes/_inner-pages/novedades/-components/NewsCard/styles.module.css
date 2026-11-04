@@ -1,0 +1,45 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px;
+  border: 1px solid var(--neutral-500);
+  border-radius: 8px;
+  background-color: var(--neutral-0);
+  container-type: inline-size;
+}
+
+.header {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.date {
+  font-size: 0.75rem;
+  color: var(--neutral-700);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 40px;
+  color: var(--neutral-800);
+
+  @container (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.excerpt {
+
+}
+
+.media {
+  max-width: 320px;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  height: auto;
+}
