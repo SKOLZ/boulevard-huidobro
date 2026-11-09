@@ -1,8 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { staticFunctionMiddleware } from "@tanstack/start-static-server-functions";
-import type { ISbError, ISbStoryData } from "storyblok-js-client";
+import type { ISbStoryData } from "storyblok-js-client";
 import { getStoryblokClient } from "../../integrations/storyblok/client";
-import { NEWS_FOLDER, NEWS_TYPE, PER_PAGE } from "./constants";
+import { NEWS_TYPE, PER_PAGE } from "./constants";
 import type { NewsStory } from "./types";
 
 function toNewsStory(story: ISbStoryData): NewsStory {
@@ -15,15 +15,6 @@ function toNewsStory(story: ISbStoryData): NewsStory {
     media: story.content.media,
     youtube_url: story.content.youtube_url,
   };
-}
-
-function isNotFoundError(error: unknown): boolean {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "status" in error &&
-    (error as ISbError).status === 404
-  );
 }
 
 export const fetchNewsStories = createServerFn({ method: "GET" })
@@ -48,13 +39,12 @@ export const fetchNewsStory = createServerFn({ method: "GET" })
   .validator((data: { slug: string }) => data)
   .middleware([staticFunctionMiddleware])
   .handler(async ({ data }) => {
-    try {
-      const { data: payload } = await getStoryblokClient().getStory(
-        `${NEWS_FOLDER}/${data.slug}`,
-      );
-      return toNewsStory(payload.story);
-    } catch (error) {
-      if (isNotFoundError(error)) return null;
-      throw error;
-    }
+    // The folder is organizational only, so match the slug across all folders.
+    const { data: payload } = await getStoryblokClient().getStories({
+      content_type: NEWS_TYPE,
+      by_slugs: `*/${data.slug}`,
+    });
+
+    const story = payload.stories[0];
+    return story ? toNewsStory(story) : null;
   });

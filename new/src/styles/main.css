@@ -8,6 +8,12 @@
   font-display: swap;
 }
 
+html {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--neutral-500) var(--neutral-0);
+}
+
 html,
 body {
   font-family: "Urbanist", system-ui, -apple-system, sans-serif;
@@ -25,17 +31,17 @@ body {
   --vt-logo-duration: 400ms;
   --primary: #465838;
   --secondary: #829a2c;
-  --neutral-0:  #FFFFFF;
-  --neutral-100:  #F5F5F5;
-  --neutral-200:  #EBEBEB;
-  --neutral-300:  #E1E1E1;
-  --neutral-400:  #D7D7D7;
-  --neutral-500:  #CDCDCD;
-  --neutral-600:  #A4A4A4;
-  --neutral-700:  #7B7B7B;
-  --neutral-800:  #525252;
-  --neutral-900:  #292929;
-  --neutral-1000:  #000000;
+  --neutral-0: #FFFFFF;
+  --neutral-100: #F5F5F5;
+  --neutral-200: #EBEBEB;
+  --neutral-300: #E1E1E1;
+  --neutral-400: #D7D7D7;
+  --neutral-500: #CDCDCD;
+  --neutral-600: #A4A4A4;
+  --neutral-700: #7B7B7B;
+  --neutral-800: #525252;
+  --neutral-900: #292929;
+  --neutral-1000: #000000;
 }
 
 ::view-transition-old(main-content) {

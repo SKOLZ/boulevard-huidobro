@@ -1,0 +1,83 @@
+.cardWrapper:hover {
+
+  .card {
+    scale: 1.01;
+  }
+
+  .title {
+    color: var(--primary);
+  }
+}
+
+.title {
+  color: var(--neutral-1000);
+  transition: color 0.3s ease;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px;
+  border: 1px solid var(--neutral-500);
+  border-radius: 8px;
+  background-color: var(--neutral-0);
+  container-type: inline-size;
+  transition: scale 0.2s ease;
+}
+
+.header {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.date {
+  font-size: 0.75rem;
+  color: var(--neutral-700);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 40px;
+  color: var(--neutral-800);
+
+  @container (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.excerpt {
+  white-space: pre-line;
+  line-height: 24px;
+  max-height: 168px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+}
+
+/* Standard CSS Overflow 4 clamping. Still flag-gated in Chrome, so the
+   prefixed rules above stay as the effective implementation for now. */
+@supports (line-clamp: 7) {
+  .excerpt {
+    display: block;
+    line-clamp: 7;
+  }
+}
+
+.media {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.media img,
+.media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

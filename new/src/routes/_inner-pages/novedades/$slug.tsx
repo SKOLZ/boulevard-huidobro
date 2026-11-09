@@ -12,7 +12,7 @@ export const Route = createFileRoute("/_inner-pages/novedades/$slug")({
     return story;
   },
   head: ({ loaderData }) => {
-    const excerpt = richTextExcerpt(loaderData?.content);
+    const excerpt = richTextExcerpt(loaderData?.content).replace(/\s+/g, " ");
     return {
       meta: [
         { title: `${loaderData?.title ?? "Novedad"} | Boulevard Huidobro` },

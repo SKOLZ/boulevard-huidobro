@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import type { NewsStory } from "../../../../../services/news/types";
-import { resolveNewsMedia } from "../../../../../utils/media";
-import { NewsMediaPreview } from "../NewsMediaPreview";
+import type { NewsStory } from "../../../../../../../services/news/types";
+import { resolveNewsMedia } from "../../../../../../../utils/media";
+import { NewsMediaPreview } from "../../../NewsMediaPreview";
 import styles from "./styles.module.css";
 
 type NewsCardProps = {
@@ -26,10 +26,10 @@ export const NewsCard = ({ item, excerpt }: NewsCardProps) => {
   );
 
   return (
-    <Link to="/novedades/$slug" params={{ slug: item.slug }}>
+    <Link className={styles.cardWrapper} to="/novedades/$slug" params={{ slug: item.slug }}>
       <article className={styles.card}>
         <div className={styles.header}>
-          <h2>{item.title}</h2>
+          <h2 className={styles.title}>{item.title}</h2>
           {item.publishedAt && (
             <time dateTime={item.publishedAt} className={styles.date}>
               {formatPublishedAt(item.publishedAt)}
