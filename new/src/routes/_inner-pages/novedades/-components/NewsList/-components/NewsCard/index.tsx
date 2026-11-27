@@ -24,31 +24,44 @@ export const NewsCard = ({ item, excerpt }: NewsCardProps) => {
     item.youtube_url,
     item.title ?? "",
   );
+  const isPlayable = media?.kind === "video" || media?.kind === "youtube";
 
   return (
-    <Link className={styles.cardWrapper} to="/novedades/$slug" params={{ slug: item.slug }}>
-      <article className={styles.card}>
-        <div className={styles.header}>
-          <h2 className={styles.title}>{item.title}</h2>
-          {item.publishedAt && (
-            <time dateTime={item.publishedAt} className={styles.date}>
-              {formatPublishedAt(item.publishedAt)}
-            </time>
-          )}
-        </div>
-        <div className={styles.body}>
-          {excerpt && <p className={styles.excerpt}>{excerpt}</p>}
-          {media && (
-            <div className={styles.media}>
-              <NewsMediaPreview
-                media={media}
-                title={item.title ?? "Video"}
-                lazy
-              />
-            </div>
-          )}
-        </div>
-      </article>
-    </Link>
+    <article className={styles.card}>
+      <div className={styles.header}>
+        <h2 className={styles.title}>
+          <Link
+            className={styles.titleLink}
+            to="/novedades/$slug"
+            params={{ slug: item.slug }}
+          >
+            {item.title}
+          </Link>
+        </h2>
+        {item.publishedAt && (
+          <time dateTime={item.publishedAt} className={styles.date}>
+            {formatPublishedAt(item.publishedAt)}
+          </time>
+        )}
+      </div>
+      <div className={styles.body}>
+        {excerpt && <p className={styles.excerpt}>{excerpt}</p>}
+        {media && (
+          <div
+            className={
+              isPlayable
+                ? `${styles.media} ${styles.mediaPlayable}`
+                : styles.media
+            }
+          >
+            <NewsMediaPreview
+              media={media}
+              title={item.title ?? "Video"}
+              lazy
+            />
+          </div>
+        )}
+      </div>
+    </article>
   );
 };

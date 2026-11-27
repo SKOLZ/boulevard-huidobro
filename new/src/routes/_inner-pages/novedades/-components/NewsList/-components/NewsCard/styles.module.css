@@ -1,20 +1,10 @@
-.cardWrapper:hover {
-
-  .card {
-    scale: 1.01;
-  }
-
-  .title {
-    color: var(--primary);
-  }
-}
-
 .title {
   color: var(--neutral-1000);
   transition: color 0.3s ease;
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -80,4 +70,29 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.titleLink {
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+}
+
+.mediaPlayable {
+  position: relative;
+  z-index: 2;
+}
+
+.card:hover {
+  scale: 1.01;
+}
+
+.card:hover .title {
+  color: var(--primary);
 }
