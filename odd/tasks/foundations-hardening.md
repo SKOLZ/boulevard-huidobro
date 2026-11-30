@@ -39,7 +39,8 @@ the foundations should model the recommended patterns.
 - [x] T5: Router `defaultErrorComponent` (also covers the root route).
 - [x] T6: `StoryblokImage` (Image Service, srcset, width/height). Add dimensions to static images.
 - [x] T7: SEO: default description, canonical, og tags, sitemap, robots.txt.
-- [ ] T8: Security headers in `public/_headers`.
+- [x] T8: Security headers in `public/_headers`.
+- [ ] T6b: Rich-text `optimizeImage` and `StoryblokImage` must only rewrite Storyblok asset URLs (found during T8).
 - [ ] T9: Code hygiene: `#/*` alias only, Footer import, CSS hover in Header, `Intl` date, export style.
 - [ ] T10: Move news code into `src/features/news/{api,model,ui}`.
 - [ ] T11: Tooling: pin `@tanstack/*`, devtools to devDependencies, typecheck/test scripts, Vitest, docs cleanup.
@@ -121,3 +122,13 @@ All tasks are direct inline: small, already-understood edits that the user revie
   one canonical, and og:url/og:image update. The share image returns 200 image/jpeg 1200×630. The
   sitemap builder also writes a public `pages.json`. `lastmod` is the build date for every URL. The
   default description copy needs the user's review.
+- 2026-11-30 T8 done (not committed). `public/_headers` `/*` adds nosniff, a strict-origin-when-cross-origin
+  referrer policy, a Permissions-Policy, and a CSP. The CSP allows `script-src 'self' 'unsafe-inline'`
+  (TanStack's inline hydration scripts vary per page, so no hash or nonce is possible on static hosting),
+  `style-src 'self'`, `img-src`/`media-src 'self' https:` (content already uses external media hosts),
+  `frame-src` YouTube only, and `object-src 'none'`, `base-uri`/`form-action 'self'`,
+  `frame-ancestors 'none'`. Wrangler serves it on HTML, assets, and the 404. CDP test on 8 pages
+  (home, list, page 2, photo story, 2 video stories, contacto, 404): no CSP violations, and both videos
+  play. YouTube iframe untested: no story has a YouTube URL. Found: `/favicon.ico` 404s (the site has no
+  favicon, which was already the case), and T6's rich-text `optimizeImage` appends `/m/...` to non-Storyblok
+  URLs (noticia-03/07 contain an `<img>` pointing at an external `.mp4`), so T6b was added.
