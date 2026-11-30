@@ -2,8 +2,8 @@ import { renderRichText } from "@storyblok/richtext";
 import { createServerFn } from "@tanstack/react-start";
 import { staticFunctionMiddleware } from "@tanstack/start-static-server-functions";
 import type { ISbStoryData } from "storyblok-js-client";
-import { getStoryblokClient } from "../../integrations/storyblok/client";
-import { htmlToText } from "../../utils/rich-text";
+import { getStoryblokClient } from "#/integrations/storyblok/client";
+import { htmlToDescription, htmlToText } from "#/utils/rich-text";
 import {
   DESCRIPTION_MAX_LENGTH,
   DETAIL_IMAGE,
@@ -32,17 +32,6 @@ function toNewsSummary(story: ISbStoryData): NewsSummary {
   };
 }
 
-function toDescription(html: string): string {
-  const text = htmlToText(html, DESCRIPTION_MAX_LENGTH + 1).replace(
-    /\s+/g,
-    " ",
-  );
-  if (text.length <= DESCRIPTION_MAX_LENGTH) return text;
-  const lastSpace = text.lastIndexOf(" ", DESCRIPTION_MAX_LENGTH);
-  const cut = text.slice(0, lastSpace > 0 ? lastSpace : DESCRIPTION_MAX_LENGTH);
-  return `${cut.replace(/[,;:.]$/, "")}…`;
-}
-
 function toNewsDetail(story: ISbStoryData): NewsDetail {
   const html = renderRichText(story.content.content, {
     optimizeImage: {
@@ -55,7 +44,7 @@ function toNewsDetail(story: ISbStoryData): NewsDetail {
   return {
     ...toNewsStoryBase(story),
     html,
-    description: toDescription(html),
+    description: htmlToDescription(html, DESCRIPTION_MAX_LENGTH),
   };
 }
 

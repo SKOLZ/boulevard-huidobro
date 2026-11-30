@@ -40,10 +40,11 @@ the foundations should model the recommended patterns.
 - [x] T6: `StoryblokImage` (Image Service, srcset, width/height). Add dimensions to static images.
 - [x] T7: SEO: default description, canonical, og tags, sitemap, robots.txt.
 - [x] T8: Security headers in `public/_headers`.
-- [ ] T6b: Rich-text `optimizeImage` and `StoryblokImage` must only rewrite Storyblok asset URLs (found during T8).
-- [ ] T9: Code hygiene: `#/*` alias only, Footer import, CSS hover in Header, `Intl` date, export style.
-- [ ] T10: Move news code into `src/features/news/{api,model,ui}`.
-- [ ] T11: Tooling: pin `@tanstack/*`, devtools to devDependencies, typecheck/test scripts, Vitest, docs cleanup.
+- [x] T6c: Assume assets are local or Storyblok-only; drop the external-URL guard, simplify NewsMedia, tighten the CSP.
+- [x] T6b (superseded by T6c): Rich-text `optimizeImage` and `StoryblokImage` must only rewrite Storyblok asset URLs (found during T8).
+- [x] T9: Code hygiene: `#/*` alias only, Footer import, CSS hover in Header, `Intl` date, export style.
+- [~] T10: Skipped by user decision (2026-11-30): keep route UI in `-components`, leave news logic where it is.
+- [x] T11: Tooling: pin `@tanstack/*`, devtools to devDependencies, typecheck/test scripts, Vitest, docs cleanup.
 - [ ] T12: Storyblok schema-dependent changes: `full_slug` folder, Blocks media field, generated types.
 
 ## Route declaration
@@ -132,3 +133,48 @@ All tasks are direct inline: small, already-understood edits that the user revie
   play. YouTube iframe untested: no story has a YouTube URL. Found: `/favicon.ico` 404s (the site has no
   favicon, which was already the case), and T6's rich-text `optimizeImage` appends `/m/...` to non-Storyblok
   URLs (noticia-03/07 contain an `<img>` pointing at an external `.mp4`), so T6b was added.
+- 2026-11-30 T6b done (not committed). `isStoryblokAsset` (a.storyblok.com, a-xx.storyblok.com,
+  a.storyblokchina.cn) now guards every URL rewrite. `StoryblokImage` renders a plain `<img>` for
+  external URLs; `getShareImageUrl` returns them unchanged; `renderNewsHtml` uses a custom rich-text
+  `image` renderer that re-renders the node with `optimizeImage` only for Storyblok assets.
+  Build: noticia-03/07 keep their original external URLs, and noticia-10's Storyblok images keep
+  srcset/WebP. `tsc` exit 0 (the user fixed Footer in their commits). Those two `<img>`s still fail: a
+  content issue (an `<img>` pointing at a Google Storage `.mp4` that returns 403). Editors should remove
+  them from the rich text in noticia-03 and noticia-07.
+- 2026-11-30 T6c done (not committed). User decision: every asset is local or Storyblok. The `media`
+  field already has `allow_external_url: false`. Restored `StoryblokImage`, `integrations/storyblok/image.ts`,
+  and `services/news/index.ts` to HEAD (drops `isStoryblokAsset` and the custom rich-text image renderer;
+  `optimizeImage` is used directly again). `NewsMedia` lost its `string` variant, and `resolveNewsMedia`
+  lost its `typeof` branches. CSP: `img-src 'self' data: https://a.storyblok.com https://i.ytimg.com`,
+  `media-src 'self' https://a.storyblok.com`. Content (user-approved, via the Storyblok MCP): the
+  noticia-03 and noticia-07 media (MDN videos) were replaced with the noticia-02 and noticia-06 images,
+  then published; first_published_at is unchanged. The user will update these later. Build: only
+  a.storyblok.com, the site domain, and the skolz.dev.ar footer link remain. CDP on all 19 pages: no CSP
+  violations, no broken images. `tsc` exit 0. Video and YouTube rendering are now untested (no content
+  uses them).
+- 2026-11-30 T9 done (not committed). Imports: every `../` import of code outside `src/routes` now uses
+  `#/`; route-local `-components` imports stay relative. The alias is defined once, in tsconfig `paths`
+  (`@/*` removed). The `package.json` `imports` entry was removed: Node subpath imports don't resolve
+  extensionless/index paths (tsc failed on `#/site` with only that entry). Header: the CSS-only plan was
+  dropped, because the JS `lastHovered` state keeps the CSS anchor-positioned highlight in place during
+  its fade-out, which CSS can't express without conflicts. Replaced the `isHovering` state + effect with one
+  timer ref (`ReturnType<typeof setTimeout>`), and `activeProps` now passes only `styles.active` (Link
+  merges className, so `navLink` was duplicated). NewsCard: `export function`, date via
+  `Intl.DateTimeFormat("es-AR", { timeZone: "UTC" })` with dots. Footer's unused Link was already fixed
+  by the user. Verified: tsc exit 0, Biome clean, build 20 HTML, active link class `navLink active`,
+  date `23.09.2026`; CDP mouse test: hover sets lastHovered, it holds 120ms after leaving, clears by
+  450ms, and re-entering cancels the clear. Follow-up idea (not done): keyboard focus doesn't move the
+  highlight.
+- 2026-11-30 T11 done (not committed). The user chose to add tests (replaces the old "no tests"
+  constraint). Pinned every `@tanstack/*` package to its installed version (lockfile: no TanStack
+  version changes). Moved `@tanstack/react-devtools` and `react-router-devtools` to devDependencies.
+  Removed the `package.json` `pnpm` field (pnpm 12 ignores it; `pnpm-workspace.yaml` `allowBuilds` is
+  the live setting). Scripts: `typecheck`, `test`. `biome.json`: explicit includes (no dist/index.html,
+  .vscode), dropped the redundant CSS overrides, turned off `noUnknownTypeSelector` for `main.css` only
+  (false positives on `::view-transition-*(logo)`), and formatted main.css. Vitest 5 with its own
+  `vitest.config.ts`; `htmlToDescription` moved to `utils/rich-text.ts` and `getPageItems` to
+  `Pagination/page-items.ts` so they're testable; 4 test files / 25 tests (characterization: green on
+  the first run). README rewritten. `.cta.json` deleted (I accidentally staged the deletion with
+  `git rm --cached` and immediately unstaged it). The `loadEnv` comment was added in vite.config.ts.
+  Verified: `pnpm check`, `typecheck`, `test`, and `build` (20 HTML, 19 sitemap URLs) all pass;
+  descriptions are unchanged.

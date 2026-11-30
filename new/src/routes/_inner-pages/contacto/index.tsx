@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { pageHead } from "../../../site";
+import { pageHead } from "#/site";
 
 export const Route = createFileRoute("/_inner-pages/contacto/")({
   head: () => pageHead({ path: "/contacto", title: "Contacto" }),

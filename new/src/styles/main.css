@@ -31,14 +31,14 @@ body {
   --vt-logo-duration: 400ms;
   --primary: #465838;
   --secondary: #829a2c;
-  --neutral-0: #FFFFFF;
-  --neutral-100: #F5F5F5;
-  --neutral-200: #EBEBEB;
-  --neutral-300: #E1E1E1;
-  --neutral-400: #D7D7D7;
-  --neutral-500: #CDCDCD;
-  --neutral-600: #A4A4A4;
-  --neutral-700: #7B7B7B;
+  --neutral-0: #ffffff;
+  --neutral-100: #f5f5f5;
+  --neutral-200: #ebebeb;
+  --neutral-300: #e1e1e1;
+  --neutral-400: #d7d7d7;
+  --neutral-500: #cdcdcd;
+  --neutral-600: #a4a4a4;
+  --neutral-700: #7b7b7b;
   --neutral-800: #525252;
   --neutral-900: #292929;
   --neutral-1000: #000000;
@@ -142,4 +142,3 @@ html:active-view-transition-type(grow)::view-transition-group(logo) {
   white-space: nowrap;
   border-width: 0;
 }
-

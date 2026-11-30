@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import type { NewsSummary } from "../../../../../../../services/news/types";
-import { resolveNewsMedia } from "../../../../../../../utils/media";
+import type { NewsSummary } from "#/services/news/types";
+import { resolveNewsMedia } from "#/utils/media";
 import { NewsMediaPreview } from "../../../NewsMediaPreview";
 import styles from "./styles.module.css";
 
@@ -8,16 +8,19 @@ type NewsCardProps = {
   item: NewsSummary;
 };
 
-function formatPublishedAt(value: string): string {
-  const date = new Date(value);
-  const day = String(date.getUTCDate()).padStart(2, "0");
-  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const year = date.getUTCFullYear();
+const dateFormat = new Intl.DateTimeFormat("es-AR", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
-  return `${day}.${month}.${year}`;
+// The design uses dots as separators ("23.09.2026").
+function formatPublishedAt(value: string): string {
+  return dateFormat.format(new Date(value)).replaceAll("/", ".");
 }
 
-export const NewsCard = ({ item }: NewsCardProps) => {
+export function NewsCard({ item }: NewsCardProps) {
   const media = resolveNewsMedia(
     item.media,
     item.youtube_url,
@@ -63,4 +66,4 @@ export const NewsCard = ({ item }: NewsCardProps) => {
       </div>
     </article>
   );
-};
+}

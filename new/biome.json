@@ -1,18 +1,11 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.4.5/schema.json",
-  "vcs": {
-    "enabled": false,
-    "clientKind": "git",
-    "useIgnoreFile": false
-  },
   "files": {
-    "ignoreUnknown": false,
     "includes": [
-      "**/src/**/*",
-      "**/.vscode/**/*",
-      "**/index.html",
-      "**/vite.config.ts",
-      "!**/src/routeTree.gen.ts"
+      "src/**",
+      "vite.config.ts",
+      "vitest.config.ts",
+      "!src/routeTree.gen.ts"
     ]
   },
   "formatter": {
@@ -20,27 +13,6 @@
     "indentStyle": "space",
     "indentWidth": 2
   },
-  "css": {
-    "formatter": {
-      "indentStyle": "space",
-      "indentWidth": 2
-    }
-  },
-  "overrides": [
-    {
-      "includes": ["**/*.css", "**/*.module.css"],
-      "formatter": {
-        "indentStyle": "space",
-        "indentWidth": 2
-      },
-      "css": {
-        "formatter": {
-          "indentStyle": "space",
-          "indentWidth": 2
-        }
-      }
-    }
-  ],
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
   "linter": {
     "enabled": true,
@@ -52,5 +24,17 @@
     "formatter": {
       "quoteStyle": "double"
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/styles/main.css"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnknownTypeSelector": "off"
+          }
+        }
+      }
+    }
+  ]
 }

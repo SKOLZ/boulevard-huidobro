@@ -18,6 +18,7 @@ function stripScripts(html: string) {
 }
 
 export default defineConfig(({ mode }) => {
+  // Vite only exposes VITE_* vars; server functions read these from process.env at prerender time.
   const env = loadEnv(mode, process.cwd(), "");
 
   for (const key of ["STORYBLOK_TOKEN", "STORYBLOK_REGION"] as const) {

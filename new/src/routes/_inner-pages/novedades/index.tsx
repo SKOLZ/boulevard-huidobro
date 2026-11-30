@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { fetchNewsStories } from "../../../services/news";
-import { pageHead } from "../../../site";
+import { fetchNewsStories } from "#/services/news";
+import { pageHead } from "#/site";
 import { NewsList } from "./-components/NewsList";
 import { Pagination } from "./-components/Pagination";
 

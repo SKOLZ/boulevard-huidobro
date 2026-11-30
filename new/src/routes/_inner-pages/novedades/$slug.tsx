@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { fetchNewsStory } from "../../../services/news";
-import { pageHead } from "../../../site";
-import { getNewsShareImage, resolveNewsMedia } from "../../../utils/media";
+import { fetchNewsStory } from "#/services/news";
+import { pageHead } from "#/site";
+import { getNewsShareImage, resolveNewsMedia } from "#/utils/media";
 import { NewsMediaPreview } from "./-components/NewsMediaPreview";
 
 export const Route = createFileRoute("/_inner-pages/novedades/$slug")({

@@ -1,7 +1,7 @@
 import {
   getAssetDimensions,
   getImageUrl,
-} from "../../integrations/storyblok/image";
+} from "#/integrations/storyblok/image";
 
 type StoryblokImageProps = {
   src: string;

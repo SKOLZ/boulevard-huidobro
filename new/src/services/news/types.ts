@@ -8,7 +8,7 @@ type NewsStoryBase = {
   publishedAt: string | null;
   slug: string;
   title?: string;
-  media?: string | NewsMedia | null;
+  media?: NewsMedia | null;
   youtube_url?: string;
 };
 

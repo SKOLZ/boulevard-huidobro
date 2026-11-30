@@ -1,5 +1,5 @@
-import { getShareImageUrl } from "../integrations/storyblok/image";
-import type { NewsMedia } from "../services/news/types";
+import { getShareImageUrl } from "#/integrations/storyblok/image";
+import type { NewsMedia } from "#/services/news/types";
 
 export type ResolvedNewsMedia =
   | { kind: "youtube"; youtubeId: string }
@@ -21,20 +21,19 @@ function isVideoUrl(url: string): boolean {
 // A card shows one preview: the YouTube video wins over the media field, and
 // inside the media field a video wins over an image.
 export function resolveNewsMedia(
-  media: string | NewsMedia | null | undefined,
+  media: NewsMedia | null | undefined,
   youtubeUrl: string | null | undefined,
   fallbackAlt: string,
 ): ResolvedNewsMedia | null {
   const youtubeId = parseYoutubeId(youtubeUrl ?? "");
   if (youtubeId) return { kind: "youtube", youtubeId };
 
-  const src = typeof media === "string" ? media : (media?.filename ?? "");
+  const src = media?.filename;
   if (!src) return null;
 
   if (isVideoUrl(src)) return { kind: "video", src };
 
-  const alt = typeof media === "object" && media?.alt ? media.alt : fallbackAlt;
-  return { kind: "image", src, alt };
+  return { kind: "image", src, alt: media?.alt || fallbackAlt };
 }
 
 export function getNewsShareImage(

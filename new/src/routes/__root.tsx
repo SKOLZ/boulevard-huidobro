@@ -1,12 +1,12 @@
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import Footer from "../components/Footer";
-import Header from "../components/Header";
-import { SITE_DESCRIPTION, SITE_NAME } from "../site";
+import Footer from "#/components/Footer";
+import Header from "#/components/Header";
+import { SITE_DESCRIPTION, SITE_NAME } from "#/site";
 import { NotFound } from "./_inner-pages/-components/NotFound";
 
-import "../styles/main.css";
+import "#/styles/main.css";
 
 import styles from "./root.module.css";
 

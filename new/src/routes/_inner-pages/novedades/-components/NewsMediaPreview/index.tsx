@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
 import LiteYouTubeEmbed from "react-lite-youtube-embed";
 import "react-lite-youtube-embed/dist/LiteYouTubeEmbed.css";
-import { StoryblokImage } from "../../../../../components/StoryblokImage";
-import { DETAIL_IMAGE } from "../../../../../services/news/constants";
-import type { ResolvedNewsMedia } from "../../../../../utils/media";
+import { StoryblokImage } from "#/components/StoryblokImage";
+import { DETAIL_IMAGE } from "#/services/news/constants";
+import type { ResolvedNewsMedia } from "#/utils/media";
 import styles from "./styles.module.css";
 
 const IMAGE_PRESETS = {

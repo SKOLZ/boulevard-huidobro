@@ -1,4 +1,4 @@
-import type { NewsSummary } from "../../../../../services/news/types";
+import type { NewsSummary } from "#/services/news/types";
 import { NewsCard } from "./-components/NewsCard";
 import newsStyles from "./styles.module.css";
 

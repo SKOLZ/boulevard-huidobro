@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import cn from "classnames";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./header.module.css";
 
 const NAV_LINKS = [
@@ -13,59 +13,43 @@ const NAV_LINKS = [
 
 export default function Header() {
   const [lastHovered, setLastHovered] = useState<string | null>(null);
-  const [isHovering, setIsHovering] = useState(false);
+  const clearTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  useEffect(() => {
-    let timeout: NodeJS.Timeout;
-    if (!isHovering) {
-      timeout = setTimeout(() => {
-        setLastHovered(null);
-      }, 300);
-    }
-    return () => {
-      if (timeout) {
-        clearTimeout(timeout);
-      }
-    };
-  }, [isHovering]);
+  useEffect(() => () => clearTimeout(clearTimer.current), []);
 
   const handleMouseEnter = (to: string) => {
-    setIsHovering(true);
+    clearTimeout(clearTimer.current);
     setLastHovered(to);
   };
 
+  // Keeps the highlight anchored to the last item while it fades out.
   const handleMouseLeave = () => {
-    setIsHovering(false);
+    clearTimer.current = setTimeout(() => setLastHovered(null), 300);
   };
 
   return (
     <header>
       <nav>
         <ul className={styles.nav}>
-          {NAV_LINKS.map((link) => {
-            const isLastHovered = lastHovered === link.to;
-            return (
-              <li
-                key={link.to}
-                className={cn(
-                  styles.navItem,
-                  isLastHovered && styles.lastHovered,
-                )}
-                onMouseEnter={() => handleMouseEnter(link.to)}
-                onMouseLeave={handleMouseLeave}
+          {NAV_LINKS.map((link) => (
+            <li
+              key={link.to}
+              className={cn(
+                styles.navItem,
+                lastHovered === link.to && styles.lastHovered,
+              )}
+              onMouseEnter={() => handleMouseEnter(link.to)}
+              onMouseLeave={handleMouseLeave}
+            >
+              <Link
+                to={link.to}
+                className={styles.navLink}
+                activeProps={{ className: styles.active }}
               >
-                <Link
-                  to={link.to}
-                  className={styles.navLink}
-                  activeProps={{
-                    className: `${styles.navLink} ${styles.active}`,
-                  }}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            );
-          })}
+                {link.label}
+              </Link>
+            </li>
+          ))}
         </ul>
       </nav>
     </header>

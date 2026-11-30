@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { pageHead } from "../../site";
+import { pageHead } from "#/site";
 
 import styles from "./home.module.css";
 
