@@ -85,7 +85,7 @@ function PageLink({ page, children, className, label }: PageLinkProps) {
   return (
     <Link
       to="/novedades/pagina/$page"
-      params={{ page: String(page) }}
+      params={{ page }}
       className={className}
       aria-label={label}
       activeOptions={{ exact: true }}

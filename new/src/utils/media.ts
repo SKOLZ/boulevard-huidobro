@@ -1,3 +1,4 @@
+import { getShareImageUrl } from "../integrations/storyblok/image";
 import type { NewsMedia } from "../services/news/types";
 
 export type ResolvedNewsMedia =
@@ -34,4 +35,14 @@ export function resolveNewsMedia(
 
   const alt = typeof media === "object" && media?.alt ? media.alt : fallbackAlt;
   return { kind: "image", src, alt };
+}
+
+export function getNewsShareImage(
+  media: ResolvedNewsMedia | null,
+): string | undefined {
+  if (media?.kind === "image") return getShareImageUrl(media.src);
+  if (media?.kind === "youtube") {
+    return `https://i.ytimg.com/vi/${media.youtubeId}/hqdefault.jpg`;
+  }
+  return undefined;
 }

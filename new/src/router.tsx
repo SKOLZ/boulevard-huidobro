@@ -1,17 +1,15 @@
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
-import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
-import { getContext } from "./integrations/tanstack-query/root-provider";
+import { RouteError } from "./routes/_inner-pages/-components/RouteError";
 import { routeTree } from "./routeTree.gen";
 
 export function getRouter() {
-  const context = getContext();
-
-  const router = createTanStackRouter({
+  return createTanStackRouter({
     routeTree,
-    context,
     scrollRestoration: true,
     defaultPreload: "intent",
-    defaultPreloadStaleTime: 0,
+    defaultErrorComponent: RouteError,
+    // Content only changes on redeploy, so loader data never goes stale.
+    defaultStaleTime: Number.POSITIVE_INFINITY,
     defaultViewTransition: {
       types: ({ fromLocation, toLocation }) => {
         const from = fromLocation?.pathname ?? "/";
@@ -22,10 +20,6 @@ export function getRouter() {
       },
     },
   });
-
-  setupRouterSsrQueryIntegration({ router, queryClient: context.queryClient });
-
-  return router;
 }
 
 declare module "@tanstack/react-router" {

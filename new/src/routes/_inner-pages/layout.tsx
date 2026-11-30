@@ -1,6 +1,5 @@
-import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
-import cn from "classnames";
-import styles from "./layout.module.css";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { InnerPageShell } from "./-components/InnerPageShell";
 
 export const Route = createFileRoute("/_inner-pages")({
   component: RouteComponent,
@@ -8,17 +7,8 @@ export const Route = createFileRoute("/_inner-pages")({
 
 function RouteComponent() {
   return (
-    <>
-      <Link to="/">
-        <img
-          src="/logo.svg"
-          alt="Boulevard Huidobro"
-          className={cn(styles.logo, "vt-logo")}
-        />
-      </Link>
-      <section className={cn(styles.container, "container")}>
-        <Outlet />
-      </section>
-    </>
+    <InnerPageShell>
+      <Outlet />
+    </InnerPageShell>
   );
 }

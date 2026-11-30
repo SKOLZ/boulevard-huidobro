@@ -9,9 +9,9 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as R404RouteImport } from './routes/404'
 import { Route as InnerPagesLayoutRouteImport } from './routes/_inner-pages/layout'
 import { Route as homepageIndexRouteImport } from './routes/(homepage)/index'
-import { Route as InnerPages404RouteImport } from './routes/_inner-pages/404'
 import { Route as InnerPagesContactoIndexRouteImport } from './routes/_inner-pages/contacto/index'
 import { Route as InnerPagesMediaIndexRouteImport } from './routes/_inner-pages/media/index'
 import { Route as InnerPagesNovedadesIndexRouteImport } from './routes/_inner-pages/novedades/index'
@@ -20,6 +20,11 @@ import { Route as InnerPagesProyectoIndexRouteImport } from './routes/_inner-pag
 import { Route as InnerPagesUbicacionIndexRouteImport } from './routes/_inner-pages/ubicacion/index'
 import { Route as InnerPagesNovedadesPaginaPageRouteImport } from './routes/_inner-pages/novedades/pagina/$page'
 
+const R404Route = R404RouteImport.update({
+  id: '/404',
+  path: '/404',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InnerPagesLayoutRoute = InnerPagesLayoutRouteImport.update({
   id: '/_inner-pages',
   getParentRoute: () => rootRouteImport,
@@ -28,11 +33,6 @@ const homepageIndexRoute = homepageIndexRouteImport.update({
   id: '/(homepage)/',
   path: '/',
   getParentRoute: () => rootRouteImport,
-} as any)
-const InnerPages404Route = InnerPages404RouteImport.update({
-  id: '/404',
-  path: '/404',
-  getParentRoute: () => InnerPagesLayoutRoute,
 } as any)
 const InnerPagesContactoIndexRoute = InnerPagesContactoIndexRouteImport.update({
   id: '/contacto/',
@@ -75,7 +75,7 @@ const InnerPagesNovedadesPaginaPageRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof homepageIndexRoute
-  '/404': typeof InnerPages404Route
+  '/404': typeof R404Route
   '/novedades/$slug': typeof InnerPagesNovedadesSlugRoute
   '/contacto/': typeof InnerPagesContactoIndexRoute
   '/media/': typeof InnerPagesMediaIndexRoute
@@ -86,7 +86,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof homepageIndexRoute
-  '/404': typeof InnerPages404Route
+  '/404': typeof R404Route
   '/novedades/$slug': typeof InnerPagesNovedadesSlugRoute
   '/contacto': typeof InnerPagesContactoIndexRoute
   '/media': typeof InnerPagesMediaIndexRoute
@@ -98,7 +98,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_inner-pages': typeof InnerPagesLayoutRouteWithChildren
-  '/_inner-pages/404': typeof InnerPages404Route
+  '/404': typeof R404Route
   '/(homepage)/': typeof homepageIndexRoute
   '/_inner-pages/novedades/$slug': typeof InnerPagesNovedadesSlugRoute
   '/_inner-pages/contacto/': typeof InnerPagesContactoIndexRoute
@@ -134,7 +134,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_inner-pages'
-    | '/_inner-pages/404'
+    | '/404'
     | '/(homepage)/'
     | '/_inner-pages/novedades/$slug'
     | '/_inner-pages/contacto/'
@@ -147,11 +147,19 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   InnerPagesLayoutRoute: typeof InnerPagesLayoutRouteWithChildren
+  R404Route: typeof R404Route
   homepageIndexRoute: typeof homepageIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/404': {
+      id: '/404'
+      path: '/404'
+      fullPath: '/404'
+      preLoaderRoute: typeof R404RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_inner-pages': {
       id: '/_inner-pages'
       path: ''
@@ -165,13 +173,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof homepageIndexRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/_inner-pages/404': {
-      id: '/_inner-pages/404'
-      path: '/404'
-      fullPath: '/404'
-      preLoaderRoute: typeof InnerPages404RouteImport
-      parentRoute: typeof InnerPagesLayoutRoute
     }
     '/_inner-pages/contacto/': {
       id: '/_inner-pages/contacto/'
@@ -226,7 +227,6 @@ declare module '@tanstack/react-router' {
 }
 
 interface InnerPagesLayoutRouteChildren {
-  InnerPages404Route: typeof InnerPages404Route
   InnerPagesNovedadesSlugRoute: typeof InnerPagesNovedadesSlugRoute
   InnerPagesContactoIndexRoute: typeof InnerPagesContactoIndexRoute
   InnerPagesMediaIndexRoute: typeof InnerPagesMediaIndexRoute
@@ -237,7 +237,6 @@ interface InnerPagesLayoutRouteChildren {
 }
 
 const InnerPagesLayoutRouteChildren: InnerPagesLayoutRouteChildren = {
-  InnerPages404Route: InnerPages404Route,
   InnerPagesNovedadesSlugRoute: InnerPagesNovedadesSlugRoute,
   InnerPagesContactoIndexRoute: InnerPagesContactoIndexRoute,
   InnerPagesMediaIndexRoute: InnerPagesMediaIndexRoute,
@@ -252,6 +251,7 @@ const InnerPagesLayoutRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   InnerPagesLayoutRoute: InnerPagesLayoutRouteWithChildren,
+  R404Route: R404Route,
   homepageIndexRoute: homepageIndexRoute,
 }
 export const routeTree = rootRouteImport

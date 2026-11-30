@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.boulevardhuidobro.com.ar/sitemap.xml

@@ -1,12 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import type { NewsStory } from "../../../../../../../services/news/types";
+import type { NewsSummary } from "../../../../../../../services/news/types";
 import { resolveNewsMedia } from "../../../../../../../utils/media";
 import { NewsMediaPreview } from "../../../NewsMediaPreview";
 import styles from "./styles.module.css";
 
 type NewsCardProps = {
-  item: NewsStory;
-  excerpt: string;
+  item: NewsSummary;
 };
 
 function formatPublishedAt(value: string): string {
@@ -18,7 +17,7 @@ function formatPublishedAt(value: string): string {
   return `${day}.${month}.${year}`;
 }
 
-export const NewsCard = ({ item, excerpt }: NewsCardProps) => {
+export const NewsCard = ({ item }: NewsCardProps) => {
   const media = resolveNewsMedia(
     item.media,
     item.youtube_url,
@@ -45,7 +44,7 @@ export const NewsCard = ({ item, excerpt }: NewsCardProps) => {
         )}
       </div>
       <div className={styles.body}>
-        {excerpt && <p className={styles.excerpt}>{excerpt}</p>}
+        {item.excerpt && <p className={styles.excerpt}>{item.excerpt}</p>}
         {media && (
           <div
             className={
@@ -57,7 +56,7 @@ export const NewsCard = ({ item, excerpt }: NewsCardProps) => {
             <NewsMediaPreview
               media={media}
               title={item.title ?? "Video"}
-              lazy
+              variant="card"
             />
           </div>
         )}

@@ -1,8 +1,7 @@
-import { renderRichText } from "@storyblok/richtext";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { fetchNewsStory } from "../../../services/news";
-import { resolveNewsMedia } from "../../../utils/media";
-import { richTextExcerpt } from "../../../utils/rich-text";
+import { pageHead } from "../../../site";
+import { getNewsShareImage, resolveNewsMedia } from "../../../utils/media";
 import { NewsMediaPreview } from "./-components/NewsMediaPreview";
 
 export const Route = createFileRoute("/_inner-pages/novedades/$slug")({
@@ -11,17 +10,16 @@ export const Route = createFileRoute("/_inner-pages/novedades/$slug")({
     if (!story) throw notFound();
     return story;
   },
-  head: ({ loaderData }) => {
-    const excerpt = richTextExcerpt(loaderData?.content).replace(/\s+/g, " ");
-    return {
-      meta: [
-        { title: `${loaderData?.title ?? "Novedad"} | Boulevard Huidobro` },
-        { name: "description", content: excerpt },
-        { property: "og:title", content: loaderData?.title ?? "" },
-        { property: "og:description", content: excerpt },
-      ],
-    };
-  },
+  head: ({ params, loaderData }) =>
+    pageHead({
+      path: `/novedades/${params.slug}`,
+      title: loaderData?.title ?? "Novedad",
+      description: loaderData?.description,
+      image: getNewsShareImage(
+        resolveNewsMedia(loaderData?.media, loaderData?.youtube_url, ""),
+      ),
+      type: "article",
+    }),
   component: NewsDetail,
 });
 
@@ -39,12 +37,16 @@ function NewsDetail() {
       <article>
         <h1>{story.title}</h1>
         {media && (
-          <NewsMediaPreview media={media} title={story.title ?? "Video"} />
+          <NewsMediaPreview
+            media={media}
+            title={story.title ?? "Video"}
+            variant="detail"
+          />
         )}
-        {story.content ? (
+        {story.html ? (
           <div
-            // biome-ignore lint/security/noDangerouslySetInnerHtml: HTML is rendered by Storyblok's own renderer over CMS content behind a server-only token.
-            dangerouslySetInnerHTML={{ __html: renderRichText(story.content) }}
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: Storyblok's renderer builds this HTML at build time from content written by trusted editors.
+            dangerouslySetInnerHTML={{ __html: story.html }}
           />
         ) : null}
       </article>

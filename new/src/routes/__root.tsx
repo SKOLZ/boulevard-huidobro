@@ -1,31 +1,24 @@
 import { TanStackDevtools } from "@tanstack/react-devtools";
-import {
-  createRootRouteWithContext,
-  HeadContent,
-  Scripts,
-} from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
-import { NotFound } from "../components/NotFound";
-
-import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
+import { SITE_DESCRIPTION, SITE_NAME } from "../site";
+import { NotFound } from "./_inner-pages/-components/NotFound";
 
 import "../styles/main.css";
 
-import type { QueryClient } from "@tanstack/react-query";
 import styles from "./root.module.css";
 
-interface MyRouterContext {
-  queryClient: QueryClient;
-}
-
-export const Route = createRootRouteWithContext<MyRouterContext>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Boulevard Huidobro" },
+      { title: SITE_NAME },
+      { name: "description", content: SITE_DESCRIPTION },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:locale", content: "es_AR" },
     ],
     links: [
       {
@@ -63,7 +56,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                 name: "Tanstack Router",
                 render: <TanStackRouterDevtoolsPanel />,
               },
-              TanStackQueryDevtools,
             ]}
           />
         ) : null}

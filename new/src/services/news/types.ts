@@ -1,16 +1,22 @@
-import type { StoryblokRichTextDoc } from "@storyblok/richtext";
-
 export type NewsMedia = {
   filename: string;
   alt?: string | null;
 };
 
-export type NewsStory = {
+type NewsStoryBase = {
   id: number;
   publishedAt: string | null;
   slug: string;
   title?: string;
-  content?: StoryblokRichTextDoc;
   media?: string | NewsMedia | null;
   youtube_url?: string;
+};
+
+export type NewsSummary = NewsStoryBase & {
+  excerpt: string;
+};
+
+export type NewsDetail = NewsStoryBase & {
+  html: string;
+  description: string;
 };

@@ -1,19 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { fetchNewsStories } from "../../../services/news";
+import { pageHead } from "../../../site";
 import { NewsList } from "./-components/NewsList";
 import { Pagination } from "./-components/Pagination";
 
 export const Route = createFileRoute("/_inner-pages/novedades/")({
   loader: () => fetchNewsStories({ data: { page: 1 } }),
-  head: () => ({
-    meta: [
-      { title: "Novedades | Boulevard Huidobro" },
-      {
-        name: "description",
-        content: "Últimas novedades y noticias de Boulevard Huidobro.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/novedades",
+      title: "Novedades",
+      description: "Últimas novedades y noticias de Boulevard Huidobro.",
+    }),
   component: NewsIndex,
 });
 

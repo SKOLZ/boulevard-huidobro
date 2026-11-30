@@ -1,8 +1,21 @@
+import { writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { devtools } from "@tanstack/devtools-vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
 import svgr from "vite-plugin-svgr";
+import { SITE_URL } from "./src/site";
+
+const notFoundHtmlPath = fileURLToPath(
+  new URL("./dist/client/404.html", import.meta.url),
+);
+
+function stripScripts(html: string) {
+  return html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "")
+    .replace(/<link\b[^>]*rel="modulepreload"[^>]*>/g, "");
+}
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
@@ -23,16 +36,26 @@ export default defineConfig(({ mode }) => {
         },
         prerender: {
           enabled: true,
+          autoSubfolderIndex: false,
           autoStaticPathsDiscovery: false,
           crawlLinks: true,
           concurrency: 4,
           failOnError: true,
         },
+        sitemap: { host: SITE_URL },
         pages: [
           { path: "/" },
           {
             path: "/404",
-            prerender: { enabled: true, outputPath: "/404.html" },
+            sitemap: { exclude: true },
+            prerender: {
+              outputPath: "/404.html",
+              // Pages serves 404.html at any unknown URL, where the router
+              // would hydrate a different route. Ship it without JS instead.
+              onSuccess: async ({ html }) => {
+                await writeFile(notFoundHtmlPath, stripScripts(html));
+              },
+            },
           },
         ],
       }),

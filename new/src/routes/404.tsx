@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { NotFound } from "../../components/NotFound";
+import { NotFound } from "./_inner-pages/-components/NotFound";
 
-export const Route = createFileRoute("/_inner-pages/404")({
+export const Route = createFileRoute("/404")({
   head: () => ({
     meta: [
       { title: "Página no encontrada | Boulevard Huidobro" },
@@ -9,6 +9,7 @@ export const Route = createFileRoute("/_inner-pages/404")({
         name: "description",
         content: "La página que buscas no existe o cambió de dirección.",
       },
+      { name: "robots", content: "noindex" },
     ],
   }),
   component: NotFound,

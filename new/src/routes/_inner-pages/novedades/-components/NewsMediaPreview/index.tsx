@@ -1,13 +1,24 @@
 import { useRef, useState } from "react";
 import LiteYouTubeEmbed from "react-lite-youtube-embed";
 import "react-lite-youtube-embed/dist/LiteYouTubeEmbed.css";
+import { StoryblokImage } from "../../../../../components/StoryblokImage";
+import { DETAIL_IMAGE } from "../../../../../services/news/constants";
 import type { ResolvedNewsMedia } from "../../../../../utils/media";
 import styles from "./styles.module.css";
+
+const IMAGE_PRESETS = {
+  card: {
+    widths: [320, 640],
+    sizes: "320px",
+    aspectRatio: { width: 16, height: 9 },
+  },
+  detail: DETAIL_IMAGE,
+};
 
 type NewsMediaPreviewProps = {
   media: ResolvedNewsMedia;
   title: string;
-  lazy?: boolean;
+  variant: keyof typeof IMAGE_PRESETS;
 };
 
 type VideoPreviewProps = {
@@ -56,8 +67,10 @@ function VideoPreview({ src, title }: VideoPreviewProps) {
 export function NewsMediaPreview({
   media,
   title,
-  lazy = false,
+  variant,
 }: NewsMediaPreviewProps) {
+  const lazy = variant === "card";
+
   if (media.kind === "youtube") {
     return (
       <div className={styles.shell}>
@@ -77,6 +90,11 @@ export function NewsMediaPreview({
   }
 
   return (
-    <img src={media.src} alt={media.alt} loading={lazy ? "lazy" : "eager"} />
+    <StoryblokImage
+      src={media.src}
+      alt={media.alt}
+      loading={lazy ? "lazy" : "eager"}
+      {...IMAGE_PRESETS[variant]}
+    />
   );
 }

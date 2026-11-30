@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import SkolzDesign from "#/assets/SKZ-DSGN.svg?react";
 
 import styles from "./footer.module.css";
@@ -7,7 +6,13 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.footerLeft}>
-        <img src="/giusa.png" alt="Giusa" className={styles.footerLogo} />
+        <img
+          src="/giusa.png"
+          alt="Giusa"
+          width={80}
+          height={82}
+          className={styles.footerLogo}
+        />
         <span className={styles.footerText}>
           Gestion Integral de Urbanismo SA
         </span>
