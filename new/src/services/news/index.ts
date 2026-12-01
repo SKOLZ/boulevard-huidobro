@@ -3,28 +3,32 @@ import { createServerFn } from "@tanstack/react-start";
 import { staticFunctionMiddleware } from "@tanstack/start-static-server-functions";
 import type { ISbStoryData } from "storyblok-js-client";
 import { getStoryblokClient } from "#/integrations/storyblok/client";
+import { resolveNewsMedia } from "#/utils/media";
 import { htmlToDescription, htmlToText } from "#/utils/rich-text";
+import type { News } from "#storyblok/components";
 import {
   DESCRIPTION_MAX_LENGTH,
   DETAIL_IMAGE,
   EXCERPT_MAX_LENGTH,
+  NEWS_FOLDER,
   NEWS_TYPE,
   PER_PAGE,
 } from "./constants";
 import type { NewsDetail, NewsSummary } from "./types";
 
-function toNewsStoryBase(story: ISbStoryData) {
+type NewsStory = ISbStoryData<News>;
+
+function toNewsStoryBase(story: NewsStory) {
   return {
     id: story.id,
     publishedAt: story.first_published_at ?? null,
     slug: story.slug,
     title: story.content.title,
-    media: story.content.media,
-    youtube_url: story.content.youtube_url,
+    media: resolveNewsMedia(story.content.media?.[0], story.content.title),
   };
 }
 
-function toNewsSummary(story: ISbStoryData): NewsSummary {
+function toNewsSummary(story: NewsStory): NewsSummary {
   const html = renderRichText(story.content.content);
   return {
     ...toNewsStoryBase(story),
@@ -32,7 +36,7 @@ function toNewsSummary(story: ISbStoryData): NewsSummary {
   };
 }
 
-function toNewsDetail(story: ISbStoryData): NewsDetail {
+function toNewsDetail(story: NewsStory): NewsDetail {
   const html = renderRichText(story.content.content, {
     optimizeImage: {
       loading: "lazy",
@@ -61,6 +65,7 @@ export const fetchNewsStories = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const { data: payload, total } = await getStoryblokClient().getStories({
       content_type: NEWS_TYPE,
+      starts_with: `${NEWS_FOLDER}/`,
       version: "published",
       sort_by: "first_published_at:desc",
       per_page: PER_PAGE,
@@ -68,7 +73,7 @@ export const fetchNewsStories = createServerFn({ method: "GET" })
     });
     const totalPages = Math.ceil(total / PER_PAGE);
 
-    const news = payload.stories.map(toNewsSummary);
+    const news = (payload.stories as NewsStory[]).map(toNewsSummary);
     return { news, totalPages };
   });
 
@@ -81,13 +86,12 @@ export const fetchNewsStory = createServerFn({ method: "GET" })
   })
   .middleware([staticFunctionMiddleware])
   .handler(async ({ data }) => {
-    // The folder is organizational only, so match the slug across all folders.
     const { data: payload } = await getStoryblokClient().getStories({
       content_type: NEWS_TYPE,
       version: "published",
-      by_slugs: `*/${data.slug}`,
+      by_slugs: `${NEWS_FOLDER}/${data.slug}`,
     });
 
-    const story = payload.stories[0];
+    const story = payload.stories[0] as NewsStory | undefined;
     return story ? toNewsDetail(story) : null;
   });

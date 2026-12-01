@@ -1,43 +1,41 @@
 import { getShareImageUrl } from "#/integrations/storyblok/image";
-import type { NewsMedia } from "#/services/news/types";
-
-export type ResolvedNewsMedia =
-  | { kind: "youtube"; youtubeId: string }
-  | { kind: "video"; src: string }
-  | { kind: "image"; src: string; alt: string };
+import type { NewsMedia, NewsMediaBlock } from "#/services/news/types";
 
 function parseYoutubeId(url: string): string {
-  if (!url) return "";
   const match = url.match(
     /(?:youtube\.com\/(?:watch\?[^#]*v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{6,})/,
   );
   return match?.[1] ?? "";
 }
 
-function isVideoUrl(url: string): boolean {
-  return /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url);
-}
-
-// A card shows one preview: the YouTube video wins over the media field, and
-// inside the media field a video wins over an image.
 export function resolveNewsMedia(
-  media: NewsMedia | null | undefined,
-  youtubeUrl: string | null | undefined,
+  block: NewsMediaBlock | undefined,
   fallbackAlt: string,
-): ResolvedNewsMedia | null {
-  const youtubeId = parseYoutubeId(youtubeUrl ?? "");
-  if (youtubeId) return { kind: "youtube", youtubeId };
-
-  const src = media?.filename;
-  if (!src) return null;
-
-  if (isVideoUrl(src)) return { kind: "video", src };
-
-  return { kind: "image", src, alt: media?.alt || fallbackAlt };
+): NewsMedia | null {
+  switch (block?.component) {
+    case "media_image":
+      return block.image.filename
+        ? {
+            kind: "image",
+            src: block.image.filename,
+            alt: block.image.alt || fallbackAlt,
+          }
+        : null;
+    case "media_video":
+      return block.video.filename
+        ? { kind: "video", src: block.video.filename }
+        : null;
+    case "media_youtube": {
+      const youtubeId = parseYoutubeId(block.url);
+      return youtubeId ? { kind: "youtube", youtubeId } : null;
+    }
+    default:
+      return null;
+  }
 }
 
 export function getNewsShareImage(
-  media: ResolvedNewsMedia | null,
+  media: NewsMedia | null | undefined,
 ): string | undefined {
   if (media?.kind === "image") return getShareImageUrl(media.src);
   if (media?.kind === "youtube") {

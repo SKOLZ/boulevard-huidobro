@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import type { NewsSummary } from "#/services/news/types";
-import { resolveNewsMedia } from "#/utils/media";
 import { NewsMediaPreview } from "../../../NewsMediaPreview";
 import styles from "./styles.module.css";
 
@@ -21,11 +20,7 @@ function formatPublishedAt(value: string): string {
 }
 
 export function NewsCard({ item }: NewsCardProps) {
-  const media = resolveNewsMedia(
-    item.media,
-    item.youtube_url,
-    item.title ?? "",
-  );
+  const { media } = item;
   const isPlayable = media?.kind === "video" || media?.kind === "youtube";
 
   return (
@@ -56,11 +51,7 @@ export function NewsCard({ item }: NewsCardProps) {
                 : styles.media
             }
           >
-            <NewsMediaPreview
-              media={media}
-              title={item.title ?? "Video"}
-              variant="card"
-            />
+            <NewsMediaPreview media={media} title={item.title} variant="card" />
           </div>
         )}
       </div>

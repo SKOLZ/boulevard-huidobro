@@ -45,7 +45,7 @@ the foundations should model the recommended patterns.
 - [x] T9: Code hygiene: `#/*` alias only, Footer import, CSS hover in Header, `Intl` date, export style.
 - [~] T10: Skipped by user decision (2026-11-30): keep route UI in `-components`, leave news logic where it is.
 - [x] T11: Tooling: pin `@tanstack/*`, devtools to devDependencies, typecheck/test scripts, Vitest, docs cleanup.
-- [ ] T12: Storyblok schema-dependent changes: `full_slug` folder, Blocks media field, generated types.
+- [x] T12: Storyblok schema-dependent changes: `full_slug` folder, Blocks media field plus CLI-generated types.
 
 ## Route declaration
 
@@ -178,3 +178,25 @@ All tasks are direct inline: small, already-understood edits that the user revie
   `git rm --cached` and immediately unstaged it). The `loadEnv` comment was added in vite.config.ts.
   Verified: `pnpm check`, `typecheck`, `test`, and `build` (20 HTML, 19 sitemap URLs) all pass;
   descriptions are unchanged.
+- 2026-12-01 T12 done (code not committed). Storyblok (user-approved, via the MCP): folder renamed
+  `noticias` → `novedades` (name + slug), so full_slug matches the URL. Created nestable `media_image`
+  (image asset), `media_video` (video asset), and `media_youtube` (url, YouTube regex). `news.media` is
+  now a Blocks field (max 1, restricted to those three); `youtube_url` and the orphaned `media_type`
+  conditions were removed. Migrated all 10 stories (asset → one `media_image` block, dropped the
+  youtube_url/media_type keys), each published (10 Deploy Hook builds). Verified against a CDA snapshot:
+  title, rich text, and first_published_at are byte-identical; full_slug is `novedades/<slug>`.
+  Deleted the unused nestable `Media` component (0 stories used it). Code: `NewsContent`/`NewsMediaBlock`
+  types, `NEWS_FOLDER`, list `starts_with: "novedades/"`, detail `by_slugs: "novedades/<slug>"` (no more
+  `*/slug`). `resolveNewsMedia(block, fallbackAlt)` switches on the block type and runs in the server fn,
+  so loader data carries the resolved `media` (no priority rule, no extension sniffing, no client
+  resolve). Verified: check/typecheck/26 tests pass; build 20 HTML, same order; no `_uid`/block data in
+  the HTML payload; CDP: 19 pages with no broken images or CSP violations, client navigation works.
+- 2026-12-01 T12 types done (not committed). Installed `storyblok@4.27.2` (dev, pinned). Script
+  `types:storyblok` = `components pull` + `types generate --strict` for space 290735433490244; the user
+  logged in (`storyblok login`). Generated `.storyblok/types/290735433490244/storyblok-components.d.ts`
+  (News, MediaImage, MediaVideo, MediaYoutube) + `.storyblok/types/storyblok.d.ts`; the schema snapshot is
+  `.storyblok/components/.../components.json` (all to commit; `.storyblok/logs` and `reports` are
+  git-ignored). tsconfig alias `#storyblok/components`. Replaced the hand-written `NewsContent`/
+  `NewsMediaBlock` (now `NonNullable<News["media"]>[number]`); tests use a full `asset()` helper
+  (the generated StoryblokAsset requires fieldtype/id/name/title/focus). Verified: typecheck, 26 tests,
+  check, and build pass; HTML output is identical to the previous build apart from render timestamps.

@@ -3,7 +3,7 @@ import LiteYouTubeEmbed from "react-lite-youtube-embed";
 import "react-lite-youtube-embed/dist/LiteYouTubeEmbed.css";
 import { StoryblokImage } from "#/components/StoryblokImage";
 import { DETAIL_IMAGE } from "#/services/news/constants";
-import type { ResolvedNewsMedia } from "#/utils/media";
+import type { NewsMedia } from "#/services/news/types";
 import styles from "./styles.module.css";
 
 const IMAGE_PRESETS = {
@@ -16,7 +16,7 @@ const IMAGE_PRESETS = {
 };
 
 type NewsMediaPreviewProps = {
-  media: ResolvedNewsMedia;
+  media: NewsMedia;
   title: string;
   variant: keyof typeof IMAGE_PRESETS;
 };

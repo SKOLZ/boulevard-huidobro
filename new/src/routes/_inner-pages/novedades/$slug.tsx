@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { fetchNewsStory } from "#/services/news";
 import { pageHead } from "#/site";
-import { getNewsShareImage, resolveNewsMedia } from "#/utils/media";
+import { getNewsShareImage } from "#/utils/media";
 import { NewsMediaPreview } from "./-components/NewsMediaPreview";
 
 export const Route = createFileRoute("/_inner-pages/novedades/$slug")({
@@ -15,9 +15,7 @@ export const Route = createFileRoute("/_inner-pages/novedades/$slug")({
       path: `/novedades/${params.slug}`,
       title: loaderData?.title ?? "Novedad",
       description: loaderData?.description,
-      image: getNewsShareImage(
-        resolveNewsMedia(loaderData?.media, loaderData?.youtube_url, ""),
-      ),
+      image: getNewsShareImage(loaderData?.media),
       type: "article",
     }),
   component: NewsDetail,
@@ -25,11 +23,7 @@ export const Route = createFileRoute("/_inner-pages/novedades/$slug")({
 
 function NewsDetail() {
   const story = Route.useLoaderData();
-  const media = resolveNewsMedia(
-    story.media,
-    story.youtube_url,
-    story.title ?? "",
-  );
+  const { media } = story;
 
   return (
     <section>
@@ -39,7 +33,7 @@ function NewsDetail() {
         {media && (
           <NewsMediaPreview
             media={media}
-            title={story.title ?? "Video"}
+            title={story.title}
             variant="detail"
           />
         )}

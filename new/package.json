@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "types:storyblok": "storyblok components pull --space 290735433490244 && storyblok types generate --space 290735433490244 --strict",
     "format": "biome format",
     "lint": "biome lint",
     "check": "biome check"
@@ -33,6 +34,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.0.1",
+    "storyblok": "4.27.2",
     "typescript": "^6.0.2",
     "vite": "^8.0.0",
     "vite-plugin-svgr": "^5.2.0",
