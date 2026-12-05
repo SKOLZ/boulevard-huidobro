@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { pageHead } from "#/site";
+import { pageHead, SITE_LOCATION } from "#/site";
+import { LocationMap } from "./-components/LocationMap";
 
 export const Route = createFileRoute("/_inner-pages/ubicacion/")({
   head: () => pageHead({ path: "/ubicacion", title: "Ubicación" }),
@@ -8,9 +9,9 @@ export const Route = createFileRoute("/_inner-pages/ubicacion/")({
 
 function LocationPage() {
   return (
-    <section className="container">
-      <h1>Ubicación</h1>
-      <p>Próximamente.</p>
-    </section>
+    <>
+      <h1 className="sr-only">Ubicación</h1>
+      <LocationMap lat={SITE_LOCATION.lat} lng={SITE_LOCATION.lng} />
+    </>
   );
 }

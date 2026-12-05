@@ -22,6 +22,15 @@ function formatPublishedAt(value: string): string {
 export function NewsCard({ item }: NewsCardProps) {
   const { media } = item;
   const isPlayable = media?.kind === "video" || media?.kind === "youtube";
+  // Image presets are sized for the 320px column, so only video gets the wide layout.
+  const isVideoOnly = isPlayable && !item.excerpt;
+  const mediaClassName = [
+    styles.media,
+    isPlayable && styles.mediaPlayable,
+    isVideoOnly && styles.mediaWide,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <article className={styles.card}>
@@ -41,16 +50,14 @@ export function NewsCard({ item }: NewsCardProps) {
           </time>
         )}
       </div>
-      <div className={styles.body}>
+      <div
+        className={
+          isVideoOnly ? `${styles.body} ${styles.bodyMediaOnly}` : styles.body
+        }
+      >
         {item.excerpt && <p className={styles.excerpt}>{item.excerpt}</p>}
         {media && (
-          <div
-            className={
-              isPlayable
-                ? `${styles.media} ${styles.mediaPlayable}`
-                : styles.media
-            }
-          >
+          <div className={mediaClassName}>
             <NewsMediaPreview media={media} title={item.title} variant="card" />
           </div>
         )}

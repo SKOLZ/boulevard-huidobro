@@ -3,6 +3,11 @@ export const SITE_URL = "https://www.boulevardhuidobro.com.ar";
 export const SITE_DESCRIPTION =
   "Toda la informacion sobre el nuevo desarrollo de Gestión Integral de Urbanismo, Boulevard Huidobro.";
 
+export const SITE_LOCATION = {
+  lat: -34.5509328811259,
+  lng: -58.486413889977,
+} as const;
+
 type PageHeadOptions = {
   path: string;
   title?: string;

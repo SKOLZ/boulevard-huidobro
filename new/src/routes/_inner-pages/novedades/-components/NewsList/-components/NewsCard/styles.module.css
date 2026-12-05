@@ -89,6 +89,15 @@
   z-index: 2;
 }
 
+.bodyMediaOnly {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+
+.mediaWide {
+  max-width: 960px;
+}
+
 .card:hover {
   scale: 1.01;
 }
