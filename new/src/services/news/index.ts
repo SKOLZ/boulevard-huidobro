@@ -8,7 +8,6 @@ import { htmlToDescription, htmlToText } from "#/utils/rich-text";
 import type { News } from "#storyblok/components";
 import {
   DESCRIPTION_MAX_LENGTH,
-  DETAIL_IMAGE,
   EXCERPT_MAX_LENGTH,
   NEWS_FOLDER,
   NEWS_TYPE,
@@ -37,18 +36,14 @@ function toNewsSummary(story: NewsStory): NewsSummary {
 }
 
 function toNewsDetail(story: NewsStory): NewsDetail {
-  const html = renderRichText(story.content.content, {
-    optimizeImage: {
-      loading: "lazy",
-      filters: { format: "webp", quality: 75 },
-      srcset: DETAIL_IMAGE.widths,
-      sizes: [DETAIL_IMAGE.sizes],
-    },
-  });
+  const { content } = story.content;
   return {
     ...toNewsStoryBase(story),
-    html,
-    description: htmlToDescription(html, DESCRIPTION_MAX_LENGTH),
+    content,
+    description: htmlToDescription(
+      renderRichText(content),
+      DESCRIPTION_MAX_LENGTH,
+    ),
   };
 }
 
@@ -77,7 +72,11 @@ export const fetchNewsStories = createServerFn({ method: "GET" })
     return { news, totalPages };
   });
 
-export const fetchNewsStory = createServerFn({ method: "GET" })
+// Storyblok types custom link attributes as `unknown`, but the rich text is plain JSON.
+export const fetchNewsStory = createServerFn({
+  method: "GET",
+  strict: { output: false },
+})
   .validator((data: { slug: string }) => {
     if (!SLUG_PATTERN.test(data.slug)) {
       throw new Error(`Invalid news slug: ${data.slug}`);

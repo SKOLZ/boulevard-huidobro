@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { RichText } from "#/components/RichText";
 import { fetchNewsStory } from "#/services/news";
 import { pageHead } from "#/site";
 import { getNewsShareImage } from "#/utils/media";
@@ -37,12 +38,9 @@ function NewsDetail() {
             variant="detail"
           />
         )}
-        {story.html ? (
-          <div
-            // biome-ignore lint/security/noDangerouslySetInnerHtml: Storyblok's renderer builds this HTML at build time from content written by trusted editors.
-            dangerouslySetInnerHTML={{ __html: story.html }}
-          />
-        ) : null}
+        <div>
+          <RichText document={story.content} />
+        </div>
       </article>
     </section>
   );

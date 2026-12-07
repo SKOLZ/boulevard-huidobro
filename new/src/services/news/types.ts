@@ -20,6 +20,6 @@ export type NewsSummary = NewsStoryBase & {
 };
 
 export type NewsDetail = NewsStoryBase & {
-  html: string;
+  content: News["content"];
   description: string;
 };

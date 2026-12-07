@@ -10,6 +10,7 @@ type StoryblokImageProps = {
   sizes: string;
   aspectRatio?: { width: number; height: number };
   loading?: "lazy" | "eager";
+  className?: string;
 };
 
 export function StoryblokImage({
@@ -19,6 +20,7 @@ export function StoryblokImage({
   sizes,
   aspectRatio,
   loading = "lazy",
+  className,
 }: StoryblokImageProps) {
   const original = getAssetDimensions(src);
   const fitting = original ? widths.filter((w) => w <= original.width) : widths;
@@ -36,6 +38,7 @@ export function StoryblokImage({
 
   return (
     <img
+      className={className}
       src={getImageUrl(src, largest, heightFor(largest))}
       srcSet={candidates
         .map(

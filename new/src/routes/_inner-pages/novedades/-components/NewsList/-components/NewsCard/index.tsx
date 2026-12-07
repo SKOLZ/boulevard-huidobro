@@ -33,7 +33,7 @@ export function NewsCard({ item }: NewsCardProps) {
     .join(" ");
 
   return (
-    <article className={styles.card}>
+    <article className={`surface ${styles.card}`}>
       <div className={styles.header}>
         <h2 className={styles.title}>
           <Link

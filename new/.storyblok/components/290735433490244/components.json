@@ -176,5 +176,104 @@
     "internal_tag_ids": [],
     "content_type_asset_preview": null,
     "metadata": {}
+  },
+  {
+    "name": "project_page",
+    "display_name": "Página Proyecto",
+    "description": "Contenido de la página /proyecto. Usar solo en la carpeta Proyecto.",
+    "created_at": "2026-12-05T19:08:10.107Z",
+    "updated_at": "2026-12-07T14:51:10.728Z",
+    "id": 249069937084102,
+    "schema": {
+      "content": {
+        "type": "richtext",
+        "display_name": "Contenido",
+        "description": "Usá H2 para los títulos. El texto centrado se muestra en una columna más angosta. Para poner una imagen al lado de un texto, insertá el bloque \"Texto con imagen\".",
+        "required": true,
+        "pos": 0,
+        "customize_toolbar": true,
+        "toolbar": [
+          "paragraph",
+          "h2",
+          "bold",
+          "align-left",
+          "align-center",
+          "image",
+          "blok"
+        ],
+        "restrict_type": "",
+        "restrict_components": true,
+        "component_whitelist": [
+          "text_image"
+        ],
+        "id": "7YT_qxfIShS9CfkcgL8sZg"
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": true,
+    "preview_tmpl": null,
+    "is_nestable": false,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "Página Proyecto",
+    "component_group_uuid": "1d8c0756-a3db-4fd7-acaa-fe405c773b18",
+    "color": null,
+    "icon": "block-wallet",
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
+    "name": "text_image",
+    "display_name": "Texto con imagen",
+    "description": "Texto con una imagen a la derecha.",
+    "created_at": "2026-12-07T14:07:54.439Z",
+    "updated_at": "2026-12-07T14:51:10.521Z",
+    "id": 249703933707931,
+    "schema": {
+      "text": {
+        "type": "richtext",
+        "display_name": "Texto",
+        "description": "Solo párrafos y negrita. Shift+Enter hace un salto de línea sin separar el párrafo.",
+        "required": true,
+        "pos": 0,
+        "customize_toolbar": true,
+        "toolbar": [
+          "bold",
+          "paragraph"
+        ],
+        "restrict_components": true,
+        "id": "ZJ-Z5mEiQRexS40Hag3oOw"
+      },
+      "image": {
+        "type": "asset",
+        "display_name": "Imagen",
+        "description": "Se muestra a la derecha del texto.",
+        "filetypes": [
+          "images"
+        ],
+        "allow_external_url": false,
+        "required": true,
+        "pos": 1,
+        "id": "hgd839JkQLeFTd4gB_y4bA"
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": false,
+    "preview_tmpl": null,
+    "is_nestable": true,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "Texto con imagen",
+    "component_group_uuid": "",
+    "color": null,
+    "icon": "block-image",
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
   }
 ]

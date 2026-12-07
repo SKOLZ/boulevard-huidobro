@@ -26,6 +26,13 @@ body {
   padding: 0 40px;
 }
 
+.surface {
+  padding: 40px;
+  border: 1px solid var(--neutral-500);
+  border-radius: 8px;
+  background-color: var(--neutral-0);
+}
+
 :root {
   --vt-main-duration: 200ms;
   --vt-logo-duration: 400ms;

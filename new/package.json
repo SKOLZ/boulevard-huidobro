@@ -15,6 +15,7 @@
     "check": "biome check"
   },
   "dependencies": {
+    "@storyblok/react": "^8.1.0",
     "@storyblok/richtext": "^5.3.3",
     "@tanstack/react-router": "1.170.46",
     "@tanstack/react-start": "1.169.4",

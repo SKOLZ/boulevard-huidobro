@@ -31,4 +31,19 @@ export interface News {
   _editable?: string | undefined;
 }
 
-export type ContentType = News;
+export interface ProjectPage {
+  content: StoryblokRichTextDoc;
+  component: "project_page";
+  _uid: string;
+  _editable?: string | undefined;
+}
+
+export interface TextImage {
+  text: StoryblokRichTextDoc;
+  image: StoryblokAsset;
+  component: "text_image";
+  _uid: string;
+  _editable?: string | undefined;
+}
+
+export type ContentType = News | ProjectPage;

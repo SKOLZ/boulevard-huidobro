@@ -1,0 +1,69 @@
+/* The gaps rely on margins collapsing, so content must stay in normal flow. */
+.paragraph {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: 0.04em;
+}
+
+.paragraph + .paragraph {
+  margin-top: 1lh;
+}
+
+.heading {
+  margin-block: 40px 20px;
+  color: var(--primary);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: 0.04em;
+  hyphens: auto;
+}
+
+.centered {
+  max-width: 520px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.image,
+.sideImage {
+  width: 100%;
+  border-radius: 4px;
+}
+
+.image,
+.textImage {
+  margin-block: 20px;
+}
+
+.textImage {
+  container-type: inline-size;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 40px;
+  align-items: start;
+
+  @container (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.heading:first-child,
+.image:first-child,
+.textImage:first-child {
+  margin-top: 0;
+}
+
+.heading:last-child,
+.image:last-child,
+.textImage:last-child {
+  margin-bottom: 0;
+}
+
+/* :first-child and :last-child ignore the text around an inline image. */
+.paragraph > .image {
+  margin-block: 20px;
+}
