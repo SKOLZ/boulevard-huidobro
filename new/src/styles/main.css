@@ -30,7 +30,7 @@ body {
   padding: 40px;
   border: 1px solid var(--neutral-500);
   border-radius: 8px;
-  background-color: var(--neutral-0);
+  background-color: rgb(from var(--neutral-0) r g b / 0.9);
 }
 
 :root {
@@ -38,6 +38,10 @@ body {
   --vt-logo-duration: 400ms;
   --primary: #465838;
   --secondary: #829a2c;
+  --status-error: #b04f4f;
+  --status-warning: #ad8631;
+  --status-success: #55875a;
+  --status-info: #4f7a9e;
   --neutral-0: #ffffff;
   --neutral-100: #f5f5f5;
   --neutral-200: #ebebeb;

@@ -1,14 +1,17 @@
 # Boulevard Huidobro website
 
-A fully static site built with TanStack Start. Content comes from Storyblok at build time, and the output is deployed to Cloudflare Pages. Publishing in Storyblok triggers a full rebuild, so there is no server, runtime cache, or purge step.
+A static site built with TanStack Start. Content comes from Storyblok at build time, and the output is deployed to Cloudflare Pages. Publishing in Storyblok triggers a full rebuild, so there is no runtime cache or purge step. The only code that runs per request is the Pages Function behind the contact form.
 
 ## Quick path
 
 1. Install dependencies: `pnpm install`
-2. Create `new/.env` with the Storyblok **public** token and region:
+2. Create `new/.env` with the Storyblok **public** token and region, plus the contact form variables (these are Cloudflare's always-pass Turnstile test keys):
    ```
    STORYBLOK_TOKEN=...
    STORYBLOK_REGION=eu
+   VITE_TURNSTILE_SITE_KEY=1x00000000000000000000AA
+   TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+   HEROTOFU_API_URL=...
    ```
 3. Start the dev server: `pnpm dev` (http://localhost:3000)
 4. Before pushing, run: `pnpm check && pnpm typecheck && pnpm test && pnpm build`
@@ -37,16 +40,19 @@ A fully static site built with TanStack Start. Content comes from Storyblok at b
 | Loader data | Each route gets only what it renders (`NewsSummary` for lists, `NewsDetail` for articles). Rich text is turned into HTML and excerpts at build time. |
 | Content updates | Storyblok webhook → Cloudflare Pages Deploy Hook → full rebuild. |
 | Assets | Every asset is either local (`public/`) or a Storyblok asset. `StoryblokImage` uses the Storyblok Image Service, and the CSP in `public/_headers` blocks any other host. |
+| Contact form | The form posts to `/api/contact`, which verifies Turnstile and forwards the message to HeroTofu. `functions/api/contact.ts` (a Pages Function) answers in production and `src/routes/api/contact.ts` in `pnpm dev`. Both call `src/services/contact/handler.ts`. |
 | 404 | `404.html` ships without JavaScript, because Pages serves it at any unknown URL, where the router would hydrate a different route. |
 | SEO | `pageHead()` in `src/site.ts` builds the title, description, Open Graph tags, and canonical for each route. `sitemap.xml` is generated; `public/robots.txt` points to it. |
 
 ## Project layout
 
 ```
+functions/         Cloudflare Pages Functions (contact form endpoint)
 src/
   components/      Shared UI (Header, Footer, StoryblokImage)
   integrations/    Storyblok client and image URL helpers
   services/news/   News server functions, types, constants
+  services/contact/ Contact form schema and request handler
   routes/          File-based routes; route-only UI lives in `-components/`
   utils/           Pure helpers (media resolution, rich-text text)
   site.ts          Site name, URL, description, pageHead()
@@ -77,7 +83,7 @@ Code imports them from `#storyblok/components` (alias in `tsconfig.json`). Build
 | Build command | `pnpm build` |
 | Build output directory | `dist/client` |
 | Runtime | Node.js 22 or newer, with pnpm |
-| Environment variables | `STORYBLOK_TOKEN` (secret), `STORYBLOK_REGION` |
+| Environment variables | `STORYBLOK_TOKEN` (secret), `STORYBLOK_REGION`, `VITE_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` (secret), `HEROTOFU_API_URL` (secret) |
 
 Automatic rebuilds:
 
@@ -86,3 +92,14 @@ Automatic rebuilds:
 3. Subscribe it to story published, unpublished, deleted, and moved.
 
 The Deploy Hook URL is the only credential, so treat it as a secret. If it leaks, delete the hook and create a new one. Each publish starts one build (the Pages Free plan allows 500 per month).
+
+### Contact form
+
+1. In Cloudflare Turnstile, create a widget (or reuse one) and add the site's hostnames to it.
+2. Set the three contact form variables above. `VITE_TURNSTILE_SITE_KEY` is read during the build, so changing it needs a new deploy.
+3. In HeroTofu, keep the form's own reCAPTCHA off: the Pages Function doesn't send a reCAPTCHA response.
+
+Spam protection in code: Turnstile verified on the server, a honeypot field, and server-side validation. Two dashboard settings add to it. They only apply to a custom domain whose zone is on Cloudflare, not to `*.pages.dev`:
+
+- **Rate limiting rule** (Security > WAF): URI Path equals `/api/contact`, counted by IP. The Free plan allows one rule, with a 10-second period and a 10-second block.
+- **Bot Fight Mode** (Security > Bots): available on the Free plan.

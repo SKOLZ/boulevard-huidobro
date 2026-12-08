@@ -3,6 +3,7 @@ import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import Footer from "#/components/Footer";
 import Header from "#/components/Header";
+import { Toaster } from "#/components/Toaster";
 import { SITE_DESCRIPTION, SITE_NAME } from "#/site";
 import { NotFound } from "./_inner-pages/-components/NotFound";
 
@@ -46,6 +47,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <Header />
         <main className={styles.main}>{children}</main>
         <Footer />
+        <Toaster />
         {/* import.meta.env.DEV is statically replaced, so this is dropped
             entirely from production and prerendered output. */}
         {import.meta.env.DEV ? (

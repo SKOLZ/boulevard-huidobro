@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as R404RouteImport } from './routes/404'
 import { Route as InnerPagesLayoutRouteImport } from './routes/_inner-pages/layout'
 import { Route as homepageIndexRouteImport } from './routes/(homepage)/index'
+import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as InnerPagesContactoIndexRouteImport } from './routes/_inner-pages/contacto/index'
 import { Route as InnerPagesMediaIndexRouteImport } from './routes/_inner-pages/media/index'
 import { Route as InnerPagesNovedadesIndexRouteImport } from './routes/_inner-pages/novedades/index'
@@ -32,6 +33,11 @@ const InnerPagesLayoutRoute = InnerPagesLayoutRouteImport.update({
 const homepageIndexRoute = homepageIndexRouteImport.update({
   id: '/(homepage)/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiContactRoute = ApiContactRouteImport.update({
+  id: '/api/contact',
+  path: '/api/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InnerPagesContactoIndexRoute = InnerPagesContactoIndexRouteImport.update({
@@ -76,6 +82,7 @@ const InnerPagesNovedadesPaginaPageRoute =
 export interface FileRoutesByFullPath {
   '/': typeof homepageIndexRoute
   '/404': typeof R404Route
+  '/api/contact': typeof ApiContactRoute
   '/novedades/$slug': typeof InnerPagesNovedadesSlugRoute
   '/contacto/': typeof InnerPagesContactoIndexRoute
   '/media/': typeof InnerPagesMediaIndexRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof homepageIndexRoute
   '/404': typeof R404Route
+  '/api/contact': typeof ApiContactRoute
   '/novedades/$slug': typeof InnerPagesNovedadesSlugRoute
   '/contacto': typeof InnerPagesContactoIndexRoute
   '/media': typeof InnerPagesMediaIndexRoute
@@ -99,6 +107,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_inner-pages': typeof InnerPagesLayoutRouteWithChildren
   '/404': typeof R404Route
+  '/api/contact': typeof ApiContactRoute
   '/(homepage)/': typeof homepageIndexRoute
   '/_inner-pages/novedades/$slug': typeof InnerPagesNovedadesSlugRoute
   '/_inner-pages/contacto/': typeof InnerPagesContactoIndexRoute
@@ -113,6 +122,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/404'
+    | '/api/contact'
     | '/novedades/$slug'
     | '/contacto/'
     | '/media/'
@@ -124,6 +134,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/404'
+    | '/api/contact'
     | '/novedades/$slug'
     | '/contacto'
     | '/media'
@@ -135,6 +146,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_inner-pages'
     | '/404'
+    | '/api/contact'
     | '/(homepage)/'
     | '/_inner-pages/novedades/$slug'
     | '/_inner-pages/contacto/'
@@ -148,6 +160,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   InnerPagesLayoutRoute: typeof InnerPagesLayoutRouteWithChildren
   R404Route: typeof R404Route
+  ApiContactRoute: typeof ApiContactRoute
   homepageIndexRoute: typeof homepageIndexRoute
 }
 
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof homepageIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/contact': {
+      id: '/api/contact'
+      path: '/api/contact'
+      fullPath: '/api/contact'
+      preLoaderRoute: typeof ApiContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_inner-pages/contacto/': {
@@ -252,6 +272,7 @@ const InnerPagesLayoutRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   InnerPagesLayoutRoute: InnerPagesLayoutRouteWithChildren,
   R404Route: R404Route,
+  ApiContactRoute: ApiContactRoute,
   homepageIndexRoute: homepageIndexRoute,
 }
 export const routeTree = rootRouteImport

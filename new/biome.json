@@ -3,6 +3,7 @@
   "files": {
     "includes": [
       "src/**",
+      "functions/**",
       "vite.config.ts",
       "vitest.config.ts",
       "!src/routeTree.gen.ts"

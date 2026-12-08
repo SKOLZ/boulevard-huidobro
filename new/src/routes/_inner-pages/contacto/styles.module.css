@@ -1,0 +1,29 @@
+.contactContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.contactInfoFields {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem 2rem;
+}
+
+.contactInfoField {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--neutral-900);
+  line-height: 1.5rem;
+  letter-spacing: 2px;
+  overflow-wrap: anywhere;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--secondary);
+}

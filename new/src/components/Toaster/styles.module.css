@@ -1,0 +1,76 @@
+.toast {
+  padding: 8px 10px;
+  border: 1px solid var(--status);
+  background-color: color-mix(in srgb, var(--status) 8%, var(--neutral-0));
+  color: var(--neutral-1000);
+  font-size: 0.875rem;
+}
+
+/* Keep the exit under the library's 1s removal delay. */
+.enter {
+  animation: slide-in 0.6s cubic-bezier(0.21, 1.02, 0.73, 1) both;
+}
+
+.exit {
+  animation: slide-out 0.6s cubic-bezier(0.06, 0.71, 0.55, 1) both;
+}
+
+.success {
+  --status: var(--status-success);
+}
+
+.error {
+  --status: var(--status-error);
+}
+
+.warning {
+  --status: var(--status-warning);
+}
+
+.info {
+  --status: var(--status-info);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--status);
+}
+
+/* 16px is the library's distance from the screen edge. */
+@keyframes slide-in {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-out {
+  to {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation-name: fade-in;
+  }
+
+  .exit {
+    animation-name: fade-out;
+  }
+}

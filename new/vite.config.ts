@@ -21,7 +21,12 @@ export default defineConfig(({ mode }) => {
   // Vite only exposes VITE_* vars; server functions read these from process.env at prerender time.
   const env = loadEnv(mode, process.cwd(), "");
 
-  for (const key of ["STORYBLOK_TOKEN", "STORYBLOK_REGION"] as const) {
+  for (const key of [
+    "STORYBLOK_TOKEN",
+    "STORYBLOK_REGION",
+    "TURNSTILE_SECRET_KEY",
+    "HEROTOFU_API_URL",
+  ] as const) {
     const value = env[key];
     if (value !== undefined) process.env[key] = value;
   }

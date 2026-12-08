@@ -1,5 +1,52 @@
 [
   {
+    "name": "contact_page",
+    "display_name": "Página Contacto",
+    "description": "Datos de contacto de la página /contacto. Usar solo en la carpeta Contacto.",
+    "created_at": "2026-12-08T11:53:33.577Z",
+    "updated_at": "2026-12-08T11:53:33.577Z",
+    "id": 250024810816889,
+    "schema": {
+      "email": {
+        "type": "text",
+        "display_name": "Email",
+        "required": false,
+        "pos": 0,
+        "id": "iY-CPu13Tz-8z45k-NTb8A"
+      },
+      "phone": {
+        "type": "text",
+        "display_name": "Teléfono",
+        "description": "Se muestra tal cual se escribe (ej. +54 11 1234 5678).",
+        "required": false,
+        "pos": 1,
+        "id": "A4eGMQHvRaabaBPnaOYc3g"
+      },
+      "address": {
+        "type": "text",
+        "display_name": "Dirección",
+        "required": false,
+        "pos": 2,
+        "id": "xCDUEYjsQlCFdnBZ264tkw"
+      }
+    },
+    "image": null,
+    "preview_field": null,
+    "is_root": true,
+    "preview_tmpl": null,
+    "is_nestable": false,
+    "all_presets": [],
+    "preset_id": null,
+    "real_name": "Página Contacto",
+    "component_group_uuid": null,
+    "color": null,
+    "icon": "block-mail",
+    "internal_tags_list": [],
+    "internal_tag_ids": [],
+    "content_type_asset_preview": null,
+    "metadata": {}
+  },
+  {
     "name": "media_image",
     "display_name": "Imagen",
     "description": null,

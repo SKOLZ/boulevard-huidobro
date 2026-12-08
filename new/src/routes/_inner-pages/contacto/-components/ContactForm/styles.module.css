@@ -1,0 +1,141 @@
+.contactForm {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.fieldsRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 1.5rem;
+}
+
+.contactField {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 2rem;
+}
+
+.contactLabel {
+  margin-left: 0.5rem;
+  color: var(--neutral-900);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: 2px;
+}
+
+/* Nested to match the specificity of the phone library's `.react-tel-input .form-control`. */
+.contactField .input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--neutral-400);
+  border-radius: 0.5rem;
+  background-color: var(--neutral-0);
+  color: var(--neutral-800);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: 2px;
+  transition: border-color 0.2s;
+
+  &:focus-visible {
+    outline: 1px solid var(--primary);
+    border-color: var(--primary);
+  }
+}
+
+.contactField .textarea {
+  resize: vertical;
+}
+
+.contactError {
+  position: absolute;
+  top: calc(100% + 2px);
+  margin-left: 0.5rem;
+  color: var(--status-error);
+  font-size: 0.75rem;
+}
+
+/* Two classes to outrank the library's own styles. */
+.phoneContainer.phoneContainer {
+  font-family: inherit;
+
+  .phoneInput {
+    height: auto;
+    padding-left: 3.5rem;
+  }
+
+  .phoneFlagSelector {
+    top: 50%;
+    left: 4px;
+    height: 2rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--neutral-400);
+    transform: translateY(-50%);
+  }
+}
+
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.contactButton {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-block: 8px;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--primary);
+  color: var(--neutral-0);
+  font-size: 1.25rem;
+  line-height: 1.875rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border: none;
+
+  &:hover:not(:disabled) {
+    background-color: hsl(from var(--primary) h s calc(l + 5));
+  }
+
+  &:disabled {
+    background-color: var(--neutral-400);
+    color: var(--neutral-600);
+    cursor: not-allowed;
+  }
+}
+
+.loader {
+  --mask:
+    conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
+
+  width: 24px;
+  margin-block: 3px;
+  padding: 4px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--primary);
+  mask: var(--mask);
+  mask-composite: subtract;
+  animation: spin 1.5s infinite linear;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .fieldsRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

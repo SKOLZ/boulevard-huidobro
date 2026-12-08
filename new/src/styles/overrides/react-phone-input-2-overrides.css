@@ -1,0 +1,14 @@
+/* Same selectors as react-phone-input-2's style.css: these win by being imported after it. */
+.react-tel-input .selected-flag:hover,
+.react-tel-input .selected-flag:focus {
+  border-radius: 4px;
+  background: var(--neutral-400);
+}
+
+.react-tel-input .flag-dropdown .selected-flag {
+  display: flex;
+  justify-content: center;
+  width: 42px;
+  padding-inline: 0;
+  cursor: default;
+}
