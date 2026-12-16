@@ -1,0 +1,21 @@
+/* Three 300px columns are 20px wider than the container's content box, so the
+   centered grid bleeds 10px into each side of its padding. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 240px);
+  gap: 20px;
+  justify-content: center;
+  margin-block-end: auto;
+
+  @media (max-width: 980px) {
+    grid-template-columns: repeat(2, 240px);
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: repeat(3, 120px);
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(2, 120px);
+  }
+}

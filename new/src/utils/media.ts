@@ -1,5 +1,5 @@
 import { getShareImageUrl } from "#/integrations/storyblok/image";
-import type { NewsMedia, NewsMediaBlock } from "#/services/news/types";
+import type { Media, MediaBlock } from "#/services/media/types";
 
 function parseYoutubeId(url: string): string {
   const match = url.match(
@@ -8,10 +8,10 @@ function parseYoutubeId(url: string): string {
   return match?.[1] ?? "";
 }
 
-export function resolveNewsMedia(
-  block: NewsMediaBlock | undefined,
+export function resolveMedia(
+  block: MediaBlock | undefined,
   fallbackAlt: string,
-): NewsMedia | null {
+): Media | null {
   switch (block?.component) {
     case "media_image":
       return block.image.filename
@@ -35,7 +35,7 @@ export function resolveNewsMedia(
 }
 
 export function getNewsShareImage(
-  media: NewsMedia | null | undefined,
+  media: Media | null | undefined,
 ): string | undefined {
   if (media?.kind === "image") return getShareImageUrl(media.src);
   if (media?.kind === "youtube") {

@@ -19,6 +19,7 @@ import { Route as InnerPagesNovedadesIndexRouteImport } from './routes/_inner-pa
 import { Route as InnerPagesNovedadesSlugRouteImport } from './routes/_inner-pages/novedades/$slug'
 import { Route as InnerPagesProyectoIndexRouteImport } from './routes/_inner-pages/proyecto/index'
 import { Route as InnerPagesUbicacionIndexRouteImport } from './routes/_inner-pages/ubicacion/index'
+import { Route as InnerPagesMediaPaginaPageRouteImport } from './routes/_inner-pages/media/pagina/$page'
 import { Route as InnerPagesNovedadesPaginaPageRouteImport } from './routes/_inner-pages/novedades/pagina/$page'
 
 const R404Route = R404RouteImport.update({
@@ -72,6 +73,12 @@ const InnerPagesUbicacionIndexRoute =
     path: '/ubicacion/',
     getParentRoute: () => InnerPagesLayoutRoute,
   } as any)
+const InnerPagesMediaPaginaPageRoute =
+  InnerPagesMediaPaginaPageRouteImport.update({
+    id: '/media/pagina/$page',
+    path: '/media/pagina/$page',
+    getParentRoute: () => InnerPagesLayoutRoute,
+  } as any)
 const InnerPagesNovedadesPaginaPageRoute =
   InnerPagesNovedadesPaginaPageRouteImport.update({
     id: '/novedades/pagina/$page',
@@ -89,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/novedades/': typeof InnerPagesNovedadesIndexRoute
   '/proyecto/': typeof InnerPagesProyectoIndexRoute
   '/ubicacion/': typeof InnerPagesUbicacionIndexRoute
+  '/media/pagina/$page': typeof InnerPagesMediaPaginaPageRoute
   '/novedades/pagina/$page': typeof InnerPagesNovedadesPaginaPageRoute
 }
 export interface FileRoutesByTo {
@@ -101,6 +109,7 @@ export interface FileRoutesByTo {
   '/novedades': typeof InnerPagesNovedadesIndexRoute
   '/proyecto': typeof InnerPagesProyectoIndexRoute
   '/ubicacion': typeof InnerPagesUbicacionIndexRoute
+  '/media/pagina/$page': typeof InnerPagesMediaPaginaPageRoute
   '/novedades/pagina/$page': typeof InnerPagesNovedadesPaginaPageRoute
 }
 export interface FileRoutesById {
@@ -115,6 +124,7 @@ export interface FileRoutesById {
   '/_inner-pages/novedades/': typeof InnerPagesNovedadesIndexRoute
   '/_inner-pages/proyecto/': typeof InnerPagesProyectoIndexRoute
   '/_inner-pages/ubicacion/': typeof InnerPagesUbicacionIndexRoute
+  '/_inner-pages/media/pagina/$page': typeof InnerPagesMediaPaginaPageRoute
   '/_inner-pages/novedades/pagina/$page': typeof InnerPagesNovedadesPaginaPageRoute
 }
 export interface FileRouteTypes {
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/novedades/'
     | '/proyecto/'
     | '/ubicacion/'
+    | '/media/pagina/$page'
     | '/novedades/pagina/$page'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/novedades'
     | '/proyecto'
     | '/ubicacion'
+    | '/media/pagina/$page'
     | '/novedades/pagina/$page'
   id:
     | '__root__'
@@ -154,6 +166,7 @@ export interface FileRouteTypes {
     | '/_inner-pages/novedades/'
     | '/_inner-pages/proyecto/'
     | '/_inner-pages/ubicacion/'
+    | '/_inner-pages/media/pagina/$page'
     | '/_inner-pages/novedades/pagina/$page'
   fileRoutesById: FileRoutesById
 }
@@ -236,6 +249,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InnerPagesUbicacionIndexRouteImport
       parentRoute: typeof InnerPagesLayoutRoute
     }
+    '/_inner-pages/media/pagina/$page': {
+      id: '/_inner-pages/media/pagina/$page'
+      path: '/media/pagina/$page'
+      fullPath: '/media/pagina/$page'
+      preLoaderRoute: typeof InnerPagesMediaPaginaPageRouteImport
+      parentRoute: typeof InnerPagesLayoutRoute
+    }
     '/_inner-pages/novedades/pagina/$page': {
       id: '/_inner-pages/novedades/pagina/$page'
       path: '/novedades/pagina/$page'
@@ -253,6 +273,7 @@ interface InnerPagesLayoutRouteChildren {
   InnerPagesNovedadesIndexRoute: typeof InnerPagesNovedadesIndexRoute
   InnerPagesProyectoIndexRoute: typeof InnerPagesProyectoIndexRoute
   InnerPagesUbicacionIndexRoute: typeof InnerPagesUbicacionIndexRoute
+  InnerPagesMediaPaginaPageRoute: typeof InnerPagesMediaPaginaPageRoute
   InnerPagesNovedadesPaginaPageRoute: typeof InnerPagesNovedadesPaginaPageRoute
 }
 
@@ -263,6 +284,7 @@ const InnerPagesLayoutRouteChildren: InnerPagesLayoutRouteChildren = {
   InnerPagesNovedadesIndexRoute: InnerPagesNovedadesIndexRoute,
   InnerPagesProyectoIndexRoute: InnerPagesProyectoIndexRoute,
   InnerPagesUbicacionIndexRoute: InnerPagesUbicacionIndexRoute,
+  InnerPagesMediaPaginaPageRoute: InnerPagesMediaPaginaPageRoute,
   InnerPagesNovedadesPaginaPageRoute: InnerPagesNovedadesPaginaPageRoute,
 }
 

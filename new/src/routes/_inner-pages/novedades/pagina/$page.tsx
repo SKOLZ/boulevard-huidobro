@@ -1,8 +1,8 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { fetchNewsStories } from "#/services/news";
 import { pageHead } from "#/site";
+import { Pagination } from "../../-components/Pagination";
 import { NewsList } from "../-components/NewsList";
-import { Pagination } from "../-components/Pagination";
 
 export const Route = createFileRoute("/_inner-pages/novedades/pagina/$page")({
   params: {
@@ -33,7 +33,7 @@ function NewsPage() {
     <>
       <h1 className="sr-only">Novedades</h1>
       <NewsList news={news} />
-      <Pagination page={page} totalPages={totalPages} />
+      <Pagination section="novedades" page={page} totalPages={totalPages} />
     </>
   );
 }

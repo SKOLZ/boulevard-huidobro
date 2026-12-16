@@ -17,6 +17,13 @@ export interface MediaImage {
   _editable?: string | undefined;
 }
 
+export interface MediaPage {
+  items?: (MediaImage | MediaVideo | MediaYoutube)[];
+  component: "media_page";
+  _uid: string;
+  _editable?: string | undefined;
+}
+
 export interface MediaVideo {
   video: StoryblokAsset;
   component: "media_video";
@@ -34,7 +41,7 @@ export interface MediaYoutube {
 export interface News {
   title: string;
   media?: (MediaImage | MediaVideo | MediaYoutube)[];
-  content: StoryblokRichTextDoc;
+  content?: StoryblokRichTextDoc;
   component: "news";
   _uid: string;
   _editable?: string | undefined;
@@ -55,4 +62,4 @@ export interface TextImage {
   _editable?: string | undefined;
 }
 
-export type ContentType = ContactPage | News | ProjectPage;
+export type ContentType = ContactPage | MediaPage | News | ProjectPage;

@@ -2,8 +2,8 @@ import { useRef, useState } from "react";
 import LiteYouTubeEmbed from "react-lite-youtube-embed";
 import "react-lite-youtube-embed/dist/LiteYouTubeEmbed.css";
 import { StoryblokImage } from "#/components/StoryblokImage";
+import type { Media } from "#/services/media/types";
 import { DETAIL_IMAGE } from "#/services/news/constants";
-import type { NewsMedia } from "#/services/news/types";
 import styles from "./styles.module.css";
 
 const IMAGE_PRESETS = {
@@ -16,7 +16,7 @@ const IMAGE_PRESETS = {
 };
 
 type NewsMediaPreviewProps = {
-  media: NewsMedia;
+  media: Media;
   title: string;
   variant: keyof typeof IMAGE_PRESETS;
 };
@@ -77,6 +77,7 @@ export function NewsMediaPreview({
         <LiteYouTubeEmbed
           id={media.youtubeId}
           title={title}
+          thumbnail={media.thumbnail}
           lazyLoad={lazy}
           playerClass={styles.playButton}
           hideButtonOnActivate

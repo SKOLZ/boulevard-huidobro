@@ -38,9 +38,11 @@ function NewsDetail() {
             variant="detail"
           />
         )}
-        <div>
-          <RichText document={story.content} />
-        </div>
+        {story.content && (
+          <div>
+            <RichText document={story.content} />
+          </div>
+        )}
       </article>
     </section>
   );

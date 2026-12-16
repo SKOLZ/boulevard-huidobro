@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { MediaImage } from "#storyblok/components";
-import { getNewsShareImage, resolveNewsMedia } from "./media";
+import { getNewsShareImage, resolveMedia } from "./media";
 
 function asset(
   filename: string,
@@ -20,10 +20,10 @@ function asset(
 const IMAGE = "https://a.storyblok.com/f/1/abc/photo.jpg";
 const VIDEO = "https://a.storyblok.com/f/1/abc/clip.mp4";
 
-describe("resolveNewsMedia", () => {
+describe("resolveMedia", () => {
   it("resolves an image block, using the asset alt text", () => {
     expect(
-      resolveNewsMedia(
+      resolveMedia(
         {
           _uid: "1",
           component: "media_image",
@@ -36,7 +36,7 @@ describe("resolveNewsMedia", () => {
 
   it("falls back to the given alt text when the asset has none", () => {
     expect(
-      resolveNewsMedia(
+      resolveMedia(
         { _uid: "1", component: "media_image", image: asset(IMAGE) },
         "Title",
       ),
@@ -45,7 +45,7 @@ describe("resolveNewsMedia", () => {
 
   it("resolves a video block", () => {
     expect(
-      resolveNewsMedia(
+      resolveMedia(
         { _uid: "1", component: "media_video", video: asset(VIDEO) },
         "",
       ),
@@ -58,20 +58,20 @@ describe("resolveNewsMedia", () => {
     "https://www.youtube.com/shorts/dQw4w9WgXcQ",
   ])("resolves a YouTube block (%s)", (url) => {
     expect(
-      resolveNewsMedia({ _uid: "1", component: "media_youtube", url }, ""),
+      resolveMedia({ _uid: "1", component: "media_youtube", url }, ""),
     ).toEqual({ kind: "youtube", youtubeId: "dQw4w9WgXcQ" });
   });
 
   it("returns null for a missing block, an empty asset, or a bad link", () => {
-    expect(resolveNewsMedia(undefined, "")).toBeNull();
+    expect(resolveMedia(undefined, "")).toBeNull();
     expect(
-      resolveNewsMedia(
+      resolveMedia(
         { _uid: "1", component: "media_image", image: asset("") },
         "",
       ),
     ).toBeNull();
     expect(
-      resolveNewsMedia(
+      resolveMedia(
         { _uid: "1", component: "media_youtube", url: "not a link" },
         "",
       ),

@@ -3,7 +3,6 @@ import { createServerFn } from "@tanstack/react-start";
 import { staticFunctionMiddleware } from "@tanstack/start-static-server-functions";
 import type { ISbStoryData } from "storyblok-js-client";
 import { getStoryblokClient } from "#/integrations/storyblok/client";
-import { resolveNewsMedia } from "#/utils/media";
 import { htmlToDescription, htmlToText } from "#/utils/rich-text";
 import type { News } from "#storyblok/components";
 import {
@@ -13,32 +12,33 @@ import {
   NEWS_TYPE,
   PER_PAGE,
 } from "./constants";
+import { resolveNewsMedia } from "./media";
 import type { NewsDetail, NewsSummary } from "./types";
 
 type NewsStory = ISbStoryData<News>;
 
-function toNewsStoryBase(story: NewsStory) {
+async function toNewsStoryBase(story: NewsStory) {
   return {
     id: story.id,
     publishedAt: story.first_published_at ?? null,
     slug: story.slug,
     title: story.content.title,
-    media: resolveNewsMedia(story.content.media?.[0], story.content.title),
+    media: await resolveNewsMedia(story.content),
   };
 }
 
-function toNewsSummary(story: NewsStory): NewsSummary {
+async function toNewsSummary(story: NewsStory): Promise<NewsSummary> {
   const html = renderRichText(story.content.content);
   return {
-    ...toNewsStoryBase(story),
+    ...(await toNewsStoryBase(story)),
     excerpt: htmlToText(html, EXCERPT_MAX_LENGTH),
   };
 }
 
-function toNewsDetail(story: NewsStory): NewsDetail {
+async function toNewsDetail(story: NewsStory): Promise<NewsDetail> {
   const { content } = story.content;
   return {
-    ...toNewsStoryBase(story),
+    ...(await toNewsStoryBase(story)),
     content,
     description: htmlToDescription(
       renderRichText(content),
@@ -68,7 +68,9 @@ export const fetchNewsStories = createServerFn({ method: "GET" })
     });
     const totalPages = Math.ceil(total / PER_PAGE);
 
-    const news = (payload.stories as NewsStory[]).map(toNewsSummary);
+    const news = await Promise.all(
+      (payload.stories as NewsStory[]).map(toNewsSummary),
+    );
     return { news, totalPages };
   });
 

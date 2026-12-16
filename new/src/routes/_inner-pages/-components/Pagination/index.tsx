@@ -3,23 +3,33 @@ import type { ReactNode } from "react";
 import { getPageItems } from "./page-items";
 import styles from "./styles.module.css";
 
+export type PaginatedSection = "novedades" | "media";
+
 type PaginationProps = {
+  section: PaginatedSection;
   page: number;
   totalPages: number;
 };
 
 type PageLinkProps = {
+  section: PaginatedSection;
   page: number;
   children: ReactNode;
   className: string;
   label: string;
 };
 
-function PageLink({ page, children, className, label }: PageLinkProps) {
+function PageLink({
+  section,
+  page,
+  children,
+  className,
+  label,
+}: PageLinkProps) {
   if (page === 1) {
     return (
       <Link
-        to="/novedades"
+        to={`/${section}`}
         className={className}
         aria-label={label}
         activeOptions={{ exact: true }}
@@ -31,7 +41,7 @@ function PageLink({ page, children, className, label }: PageLinkProps) {
 
   return (
     <Link
-      to="/novedades/pagina/$page"
+      to={`/${section}/pagina/$page`}
       params={{ page }}
       className={className}
       aria-label={label}
@@ -42,16 +52,17 @@ function PageLink({ page, children, className, label }: PageLinkProps) {
   );
 }
 
-export function Pagination({ page, totalPages }: PaginationProps) {
+export function Pagination({ section, page, totalPages }: PaginationProps) {
   if (totalPages <= 1) return null;
 
   const currentPage = Math.min(Math.max(page, 1), totalPages);
   const items = getPageItems(currentPage, totalPages);
 
   return (
-    <nav className={styles.pagination} aria-label="Paginación de novedades">
+    <nav className={styles.pagination} aria-label={`Paginación de ${section}`}>
       {currentPage > 1 ? (
         <PageLink
+          section={section}
           page={currentPage - 1}
           className={`${styles.item} ${styles.arrow}`}
           label="Página anterior"
@@ -82,6 +93,7 @@ export function Pagination({ page, totalPages }: PaginationProps) {
           </span>
         ) : (
           <PageLink
+            section={section}
             key={item.page}
             page={item.page}
             className={styles.item}
@@ -94,6 +106,7 @@ export function Pagination({ page, totalPages }: PaginationProps) {
 
       {currentPage < totalPages ? (
         <PageLink
+          section={section}
           page={currentPage + 1}
           className={`${styles.item} ${styles.arrow}`}
           label="Página siguiente"

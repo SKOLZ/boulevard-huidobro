@@ -128,6 +128,53 @@ html:active-view-transition-type(grow)::view-transition-group(logo) {
   animation-fill-mode: both;
 }
 
+/* lightbox: the page stays put while the clicked media morphs from its tile
+   into the lightbox. The base main-content fade would otherwise blink the page.
+   React's <ViewTransition> names the elements per item and tags them with the
+   `media-hero` and `lightbox-overlay` classes; the overlay group keeps the
+   dialog above the page during its fade, and the hero sits above the
+   overlay. */
+html:active-view-transition-type(lightbox) .vt-logo {
+  view-transition-name: none;
+}
+
+html:active-view-transition-type(lightbox)::view-transition-old(main-content) {
+  display: none;
+}
+
+html:active-view-transition-type(lightbox)::view-transition-new(main-content) {
+  animation: none;
+}
+
+html:active-view-transition-type(lightbox)::view-transition-group(
+    .lightbox-overlay
+  ) {
+  z-index: 1;
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html:active-view-transition-type(lightbox)::view-transition-group(.media-hero) {
+  z-index: 2;
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Only the full lightbox image morphs, because cross-fading it with the square
+   tile crop shows two images at different zoom levels. Cover makes it match
+   the tile's crop at the square start of the morph. Closing has no
+   transition. */
+html:active-view-transition-type(lightbox)::view-transition-new(.media-hero) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: none;
+}
+
+html:active-view-transition-type(lightbox)::view-transition-old(.media-hero) {
+  display: none;
+}
+
 /* reduced motion: the type-scoped selectors above outrank the plain
    ::view-transition ones, so they must be re-listed here too — otherwise
    their delay and duration would win the cascade and survive this override. */
@@ -136,6 +183,12 @@ html:active-view-transition-type(grow)::view-transition-group(logo) {
   ::view-transition-new(main-content),
   html:active-view-transition-type(shrink)::view-transition-new(main-content),
   html:active-view-transition-type(grow)::view-transition-group(logo),
+  html:active-view-transition-type(lightbox)::view-transition-group(
+      .lightbox-overlay
+    ),
+  html:active-view-transition-type(lightbox)::view-transition-group(
+      .media-hero
+    ),
   ::view-transition-group(logo) {
     animation-duration: 1ms;
     animation-delay: 0ms;

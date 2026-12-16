@@ -1,0 +1,63 @@
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--neutral-300);
+  color: var(--neutral-0);
+  cursor: pointer;
+  border: 1px solid var(--neutral-500);
+  border-radius: 8px;
+  transition: scale 200ms ease;
+}
+
+.tile:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* hqdefault.jpg is 4:3 with black bars baked in around the 16:9 frame. */
+.youtube {
+  scale: 1.34;
+}
+
+.playIcon {
+  position: absolute;
+  inset: 0;
+  width: 72px;
+  height: 72px;
+  margin: auto;
+  transition: scale 150ms ease;
+}
+
+.tile:focus-visible .playIcon {
+  scale: 1.1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover {
+    scale: 1.03;
+  }
+
+  .tile:hover .playIcon {
+    scale: 1.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .playIcon {
+    transition: none;
+  }
+
+  .tile:hover .playIcon {
+    scale: 1;
+  }
+}

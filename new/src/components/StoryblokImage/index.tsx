@@ -1,3 +1,4 @@
+import type { ReactEventHandler } from "react";
 import {
   getAssetDimensions,
   getImageUrl,
@@ -10,7 +11,9 @@ type StoryblokImageProps = {
   sizes: string;
   aspectRatio?: { width: number; height: number };
   loading?: "lazy" | "eager";
+  fetchPriority?: "high" | "low" | "auto";
   className?: string;
+  onLoad?: ReactEventHandler<HTMLImageElement>;
 };
 
 export function StoryblokImage({
@@ -20,7 +23,9 @@ export function StoryblokImage({
   sizes,
   aspectRatio,
   loading = "lazy",
+  fetchPriority,
   className,
+  onLoad,
 }: StoryblokImageProps) {
   const original = getAssetDimensions(src);
   const fitting = original ? widths.filter((w) => w <= original.width) : widths;
@@ -50,7 +55,9 @@ export function StoryblokImage({
       width={intrinsic?.width}
       height={intrinsic?.height}
       loading={loading}
+      fetchPriority={fetchPriority}
       decoding="async"
+      onLoad={onLoad}
     />
   );
 }
