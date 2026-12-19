@@ -4,6 +4,7 @@ import { staticFunctionMiddleware } from "@tanstack/start-static-server-function
 import type { ISbStoryData } from "storyblok-js-client";
 import { getStoryblokClient } from "#/integrations/storyblok/client";
 import { htmlToDescription, htmlToText } from "#/utils/rich-text";
+import { fromStoryblokDate } from "#/utils/storyblok-date";
 import type { News } from "#storyblok/components";
 import {
   DESCRIPTION_MAX_LENGTH,
@@ -20,7 +21,10 @@ type NewsStory = ISbStoryData<News>;
 async function toNewsStoryBase(story: NewsStory) {
   return {
     id: story.id,
-    publishedAt: story.first_published_at ?? null,
+    publishedAt:
+      fromStoryblokDate(story.content.publish_date) ??
+      story.first_published_at ??
+      null,
     slug: story.slug,
     title: story.content.title,
     media: await resolveNewsMedia(story.content),
@@ -61,8 +65,8 @@ export const fetchNewsStories = createServerFn({ method: "GET" })
     const { data: payload, total } = await getStoryblokClient().getStories({
       content_type: NEWS_TYPE,
       starts_with: `${NEWS_FOLDER}/`,
-      version: "published",
-      sort_by: "first_published_at:desc",
+      // Storyblok dates have minute precision, so ties fall back to the exact time.
+      sort_by: "content.publish_date:desc,first_published_at:desc",
       per_page: PER_PAGE,
       page: data.page,
     });
@@ -89,7 +93,6 @@ export const fetchNewsStory = createServerFn({
   .handler(async ({ data }) => {
     const { data: payload } = await getStoryblokClient().getStories({
       content_type: NEWS_TYPE,
-      version: "published",
       by_slugs: `${NEWS_FOLDER}/${data.slug}`,
     });
 

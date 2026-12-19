@@ -22,6 +22,12 @@ export const Route = createRootRoute({
       { property: "og:locale", content: "es_AR" },
     ],
     links: [
+      { rel: "icon", href: "/bh_favicon_v2.svg", type: "image/svg+xml" },
+      {
+        rel: "apple-touch-icon",
+        href: "/bh_favicon_v2_180x180.png",
+        sizes: "180x180",
+      },
       {
         rel: "preload",
         href: "/urbanist.woff2",

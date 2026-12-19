@@ -25,7 +25,6 @@ export const fetchMedia = createServerFn({ method: "GET" })
     const { data: payload } = await getStoryblokClient().getStories({
       content_type: MEDIA_TYPE,
       starts_with: `${MEDIA_FOLDER}/`,
-      version: "published",
       per_page: 1,
     });
 

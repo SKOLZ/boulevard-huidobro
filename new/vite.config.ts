@@ -5,7 +5,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
 import svgr from "vite-plugin-svgr";
-import { SITE_URL } from "./src/site";
+import { SITE_URL } from "./src/site.ts";
 
 const notFoundHtmlPath = fileURLToPath(
   new URL("./dist/client/404.html", import.meta.url),
@@ -24,6 +24,7 @@ export default defineConfig(({ mode }) => {
   for (const key of [
     "STORYBLOK_TOKEN",
     "STORYBLOK_REGION",
+    "STORYBLOK_VERSION",
     "TURNSTILE_SECRET_KEY",
     "HEROTOFU_API_URL",
   ] as const) {

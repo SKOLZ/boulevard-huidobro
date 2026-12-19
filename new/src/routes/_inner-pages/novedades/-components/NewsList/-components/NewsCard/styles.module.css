@@ -94,10 +94,10 @@
   max-width: 960px;
 }
 
-.card:hover {
+.cardLinked:hover {
   scale: 1.01;
 }
 
-.card:hover .title {
+.cardLinked:hover .title {
   color: var(--primary);
 }

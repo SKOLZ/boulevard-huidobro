@@ -42,6 +42,7 @@ export interface News {
   title: string;
   media?: (MediaImage | MediaVideo | MediaYoutube)[];
   content?: StoryblokRichTextDoc;
+  publish_date?: string;
   component: "news";
   _uid: string;
   _editable?: string | undefined;

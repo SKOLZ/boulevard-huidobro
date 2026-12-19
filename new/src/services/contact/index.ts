@@ -13,7 +13,6 @@ export const fetchContactInformation = createServerFn({ method: "GET" })
     const { data } = await getStoryblokClient().getStories({
       content_type: CONTACT_TYPE,
       starts_with: `${CONTACT_FOLDER}/`,
-      version: "published",
       per_page: 1,
     });
 

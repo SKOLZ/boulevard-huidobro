@@ -17,7 +17,6 @@ export const fetchProject = createServerFn({
     const { data } = await getStoryblokClient().getStories({
       content_type: PROJECT_TYPE,
       starts_with: `${PROJECT_FOLDER}/`,
-      version: "published",
       per_page: 1,
     });
 
