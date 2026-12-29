@@ -30,6 +30,8 @@ Editors sometimes need to back-date or adjust a news date. The news list is page
 - [x] T4: Backfilled 7 published stories from `first_published_at` and republished (user OK). `noticia-01` (unpublished) skipped: MCP returned its rich text apparently truncated, so a full-content PUT could lose text. The webhook fills it on publish.
 - [ ] T5: Dashboard setup: Pages env vars, Storyblok webhook pointing to the function (user).
 - [x] T6: Verify: `pnpm test` 99/99, `pnpm typecheck` clean, `pnpm check` clean, `pnpm build` ok. Built pages order: Depto 2, Depto 1 | Avance deck, Obra 3, Obra 2 | Obra 1, Presentación. In the local (draft) build, `noticia-01` without a date sorts first (missing values come first in desc).
+- [x] T7: Tried ordering in code (load all news, resolve `publish_date` or `first_published_at`) and reverted it the same day. User decision, 2026-12-29: do not fetch all news together; keep the paged API sort by `publish_date` and let the webhook fill empty dates.
+- [x] T8: Keep the webhook function (user decision, 2026-12-29). T5 is required for the live order to be right.
 
 ## Acceptance criteria
 

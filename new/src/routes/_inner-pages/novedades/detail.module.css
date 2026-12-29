@@ -1,0 +1,102 @@
+.backLink {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--neutral-1000);
+  font-size: 0.875rem;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.backLink:hover,
+.backLink:focus-visible {
+  color: var(--primary);
+}
+
+.article {
+  container-type: inline-size;
+}
+
+.hero {
+  margin-bottom: 80px;
+  padding-top: 40px;
+  border-top: 1px solid var(--neutral-400);
+
+  @container (max-width: 640px) {
+    margin-bottom: 40px;
+  }
+}
+
+.hero:last-child {
+  margin-bottom: 0;
+}
+
+.heroWithMedia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+
+  @container (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.title {
+  color: var(--primary);
+  font-size: clamp(2rem, 6cqi, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.media {
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.media img,
+.media video {
+  width: 100%;
+}
+
+.content {
+  --rich-text-image-spacing: 40px;
+  --rich-text-image-max-width: 75%;
+}
+
+/* Each block fades in as it enters the viewport and out as it leaves. The
+   shorthand resets the timeline and range, so those must come after it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal,
+    .content > * {
+      animation:
+        fade-in linear both,
+        fade-out linear both;
+      /* The minifier expands the shorthand with a 0s duration, which only
+         Chrome maps to the timeline's length. */
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range:
+        entry 0% entry 60%,
+        exit 40% exit 100%;
+    }
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}

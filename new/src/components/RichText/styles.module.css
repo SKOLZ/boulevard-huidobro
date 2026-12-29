@@ -31,9 +31,15 @@
   border-radius: 4px;
 }
 
+/* Pages can tune image spacing and width through these custom properties. */
+.image {
+  max-width: var(--rich-text-image-max-width, 100%);
+  margin-inline: auto;
+}
+
 .image,
 .textImage {
-  margin-block: 20px;
+  margin-block: var(--rich-text-image-spacing, 20px);
 }
 
 .textImage {
@@ -65,5 +71,5 @@
 
 /* :first-child and :last-child ignore the text around an inline image. */
 .paragraph > .image {
-  margin-block: 20px;
+  margin-block: var(--rich-text-image-spacing, 20px);
 }

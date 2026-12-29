@@ -27,7 +27,7 @@ body {
 }
 
 .surface {
-  padding: 40px;
+  padding: 24px 40px 40px;
   border: 1px solid var(--neutral-500);
   border-radius: 8px;
   background-color: rgb(from var(--neutral-0) r g b / 0.9);
