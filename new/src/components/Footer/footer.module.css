@@ -5,6 +5,11 @@
   padding: 1.5rem 2rem;
   margin-top: auto;
   background: white;
+
+  @media (width < 40rem) {
+    gap: 1rem;
+    padding: 1.25rem 1rem;
+  }
 }
 
 .footerLeft {
@@ -14,6 +19,7 @@
 }
 
 .footerLogo {
+  flex-shrink: 0;
   width: 36px;
   height: 36px;
   border-radius: 4px;
@@ -21,6 +27,11 @@
 
 .footerText {
   font-size: 1rem;
+
+  @media (width < 40rem) {
+    font-size: 0.875rem;
+  }
+
   font-weight: 600;
   color: #3a3e1a;
   letter-spacing: 0.02em;

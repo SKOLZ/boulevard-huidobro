@@ -19,6 +19,10 @@
   line-height: 1.5rem;
   letter-spacing: 2px;
   overflow-wrap: anywhere;
+
+  @media (width < 40rem) {
+    letter-spacing: 0.5px;
+  }
 }
 
 .icon {

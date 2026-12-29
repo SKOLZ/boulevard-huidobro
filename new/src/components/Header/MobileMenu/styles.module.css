@@ -1,0 +1,129 @@
+.mobileMenu {
+  @media (width >= 40rem) {
+    display: none;
+  }
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+  }
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+}
+
+/* No `display` here: it would override the hidden state of a closed popover. */
+.drawer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  border: 0;
+  overflow: clip;
+  background: transparent;
+  transition:
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+
+  &:popover-open {
+    view-transition-name: mobile-menu;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgb(0 0 0 / 0.4);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  .drawer:popover-open & {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
+.panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(20rem, 85vw);
+  padding: 1rem 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--neutral-0);
+  translate: 100% 0;
+  transition: translate 0.3s ease;
+
+  .drawer:popover-open & {
+    translate: 0 0;
+
+    @starting-style {
+      translate: 100% 0;
+    }
+  }
+
+  & .iconButton {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .backdrop,
+  .panel {
+    transition: none;
+  }
+}
+
+@media (width < 40rem) {
+  html:has(.drawer:popover-open) {
+    overflow: hidden;
+  }
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 1rem;
+}
+
+.link {
+  display: block;
+  padding: 0.875rem 1.25rem;
+  border-radius: 2rem;
+  color: #3a3e1a;
+  font-weight: 600;
+  line-height: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+  }
+}
+
+.active {
+  background: var(--primary);
+  color: var(--neutral-0);
+}

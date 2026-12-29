@@ -1,6 +1,11 @@
 .logo {
   max-width: 250px;
   view-transition-name: logo;
+
+  /* Leaves room for the menu button on both sides at 320px. */
+  @media (width < 40rem) {
+    max-width: 190px;
+  }
 }
 
 .container {

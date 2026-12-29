@@ -10,5 +10,6 @@ export const DESCRIPTION_MAX_LENGTH = 160;
 // stacks (802px = 640px article content + page and surface gutters).
 export const DETAIL_IMAGE = {
   widths: [400, 600, 900, 1200],
-  sizes: "(max-width: 802px) calc(100vw - 162px), 400px",
+  sizes:
+    "(width < 40rem) calc(100vw - 66px), (max-width: 802px) calc(100vw - 162px), 400px",
 };

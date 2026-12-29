@@ -24,6 +24,10 @@ body {
   width: 100%;
   margin: 0 auto;
   padding: 0 40px;
+
+  @media (width < 40rem) {
+    padding: 0 1rem;
+  }
 }
 
 .surface {
@@ -31,6 +35,10 @@ body {
   border: 1px solid var(--neutral-500);
   border-radius: 8px;
   background-color: rgb(from var(--neutral-0) r g b / 0.9);
+
+  @media (width < 40rem) {
+    padding: 1.25rem 1rem 1.5rem;
+  }
 }
 
 :root {
@@ -126,6 +134,21 @@ html:active-view-transition-type(shrink)::view-transition-new(main-content) {
 html:active-view-transition-type(grow)::view-transition-group(logo) {
   animation-delay: var(--vt-main-duration);
   animation-fill-mode: both;
+}
+
+/* The open mobile menu stays still above the page while it transitions. The
+   z-index is for home -> inner: main-content only exists on the new side, so
+   its group is added last and would paint above the menu. */
+::view-transition-group(mobile-menu) {
+  z-index: 1;
+}
+
+::view-transition-old(mobile-menu) {
+  display: none;
+}
+
+::view-transition-new(mobile-menu) {
+  animation: none;
 }
 
 /* lightbox: the page stays put while the clicked media morphs from its tile

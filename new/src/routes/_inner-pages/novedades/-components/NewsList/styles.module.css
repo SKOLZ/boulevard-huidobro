@@ -3,4 +3,8 @@
   flex-direction: column;
   gap: 40px;
   margin-bottom: auto;
+
+  @media (width < 40rem) {
+    gap: 1.5rem;
+  }
 }

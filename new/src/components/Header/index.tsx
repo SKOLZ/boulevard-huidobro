@@ -2,14 +2,8 @@ import { Link } from "@tanstack/react-router";
 import cn from "classnames";
 import { useEffect, useRef, useState } from "react";
 import styles from "./header.module.css";
-
-const NAV_LINKS = [
-  { to: "/novedades", label: "Novedades" },
-  { to: "/proyecto", label: "Proyecto" },
-  { to: "/ubicacion", label: "Ubicacion" },
-  { to: "/media", label: "Media" },
-  { to: "/contacto", label: "Contacto" },
-] as const;
+import { MobileMenu } from "./MobileMenu";
+import { NAV_LINKS } from "./nav-links";
 
 export default function Header() {
   const [lastHovered, setLastHovered] = useState<string | null>(null);
@@ -28,8 +22,9 @@ export default function Header() {
   };
 
   return (
-    <header>
-      <nav>
+    <header className={styles.header}>
+      <MobileMenu />
+      <nav className={styles.desktopNav}>
         <ul className={styles.nav}>
           {NAV_LINKS.map((link) => (
             <li

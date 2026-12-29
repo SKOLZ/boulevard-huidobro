@@ -17,6 +17,11 @@
   gap: 8px;
   align-items: baseline;
   justify-content: space-between;
+
+  @media (width < 40rem) {
+    flex-direction: column;
+    gap: 4px;
+  }
 }
 
 .date {
@@ -30,7 +35,8 @@
   gap: 40px;
   color: var(--neutral-800);
 
-  @container (max-width: 640px) {
+  @container (width < 40rem) {
+    gap: 1.25rem;
     grid-template-columns: 1fr;
   }
 }

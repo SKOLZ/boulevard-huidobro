@@ -5,6 +5,11 @@
   justify-content: center;
   gap: 8px;
   margin-top: 40px;
+
+  @media (width < 40rem) {
+    gap: 4px;
+    margin-top: 1.5rem;
+  }
 }
 
 .item {
@@ -14,6 +19,10 @@
   min-width: 40px;
   height: 40px;
   padding: 0 6px;
+
+  @media (width < 40rem) {
+    min-width: 32px;
+  }
   border-radius: 8px;
   color: var(--neutral-1000);
   font-size: 1rem;
@@ -56,4 +65,8 @@
   min-width: 40px;
   height: 40px;
   color: var(--neutral-800);
+
+  @media (width < 40rem) {
+    min-width: 20px;
+  }
 }

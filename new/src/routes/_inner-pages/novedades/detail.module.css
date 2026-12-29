@@ -24,8 +24,9 @@
   padding-top: 40px;
   border-top: 1px solid var(--neutral-400);
 
-  @container (max-width: 640px) {
+  @container (width < 40rem) {
     margin-bottom: 40px;
+    padding-top: 1.5rem;
   }
 }
 
@@ -39,7 +40,8 @@
   gap: 40px;
   align-items: center;
 
-  @container (max-width: 640px) {
+  @container (width < 40rem) {
+    gap: 1.5rem;
     grid-template-columns: 1fr;
   }
 }
@@ -67,6 +69,11 @@
 .content {
   --rich-text-image-spacing: 40px;
   --rich-text-image-max-width: 75%;
+
+  @media (width < 40rem) {
+    --rich-text-image-spacing: 1.5rem;
+    --rich-text-image-max-width: 100%;
+  }
 }
 
 /* Each block fades in as it enters the viewport and out as it leaves. The
